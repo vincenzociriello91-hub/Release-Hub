@@ -1,0 +1,11 @@
+{
+  "schema": "release-hub-apk-v1",
+  "repositoryId": 1441792562,
+  "app": "obdtool",
+  "packageName": "com.vincenzo.obdtool",
+  "versionCode": 25,
+  "sizeBytes": 2221201,
+  "sha256": "d9806369de6d7733a0f639e004a6f1d0d9e332b73b738c5c05690b7a4f9c3c17",
+  "signerSha256": "957753488b408eeb17be7437372ce3c6ebd5ff39cffb2b1120e39ff7b89c0091",
+  "downloadUrl": "https://github.com/vincenzociriello91-hub/DroneCopilot-download/releases/download/obdtool-v25/OBDTool.apk"
+}
