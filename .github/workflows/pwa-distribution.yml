@@ -1,0 +1,51 @@
+name: Consolidate public PWA distribution preview
+on:
+  push:
+    branches: [migration/pwa-distribution]
+    paths:
+      - '.github/workflows/pwa-distribution.yml'
+      - 'tools/stage_pwas.py'
+      - 'tools/check_pwa_cache.mjs'
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch already-public app snapshots
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pwa-src"
+          cd "$RUNNER_TEMP/pwa-src"
+          curl -fsSL --max-time 120 -o assistente.zip https://codeload.github.com/vincenzociriello91-hub/AssistenteBanco/zip/86d76b0abaef20e90bfb4bc7541344e0cc298b4c
+          curl -fsSL --max-time 120 -o tavolo.zip https://codeload.github.com/vincenzociriello91-hub/TavoloAvventura/zip/c89043e3f82b0310680f83338e7af84194aec02e
+          unzip -q assistente.zip
+          unzip -q tavolo.zip
+      - name: Stage and validate public web files only
+        run: |
+          set -euo pipefail
+          python3 tools/stage_pwas.py \
+            --assistente "$RUNNER_TEMP/pwa-src/AssistenteBanco-86d76b0abaef20e90bfb4bc7541344e0cc298b4c" \
+            --tavolo "$RUNNER_TEMP/pwa-src/TavoloAvventura-c89043e3f82b0310680f83338e7af84194aec02e" \
+            --out "$RUNNER_TEMP/web-preview"
+          node tools/check_pwa_cache.mjs "$RUNNER_TEMP/web-preview"
+          node --check "$RUNNER_TEMP/web-preview/apps/assistente-banco/sw.js"
+          node --check "$RUNNER_TEMP/web-preview/apps/tavolo-avventura/sw.js"
+          node --check "$RUNNER_TEMP/web-preview/apps/tavolo-avventura/prova/sw.js"
+      - name: Create only the new preview branch without touching main or Pages
+        run: |
+          set -euo pipefail
+          if test -n "$(git ls-remote --heads origin refs/heads/web-distribution-preview)"; then
+            echo "Preview branch exists; refusing overwrite"
+            exit 1
+          fi
+          git worktree add --detach "$RUNNER_TEMP/pwa-publish"
+          cd "$RUNNER_TEMP/pwa-publish"
+          git checkout --orphan web-distribution-preview
+          git rm -rf -- .
+          cp -a "$RUNNER_TEMP/web-preview/." .
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Verified public PWA preview; original sites unchanged"
+          git push origin HEAD:refs/heads/web-distribution-preview
