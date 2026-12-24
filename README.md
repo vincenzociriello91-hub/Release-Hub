@@ -15,6 +15,8 @@
 
 - 24 dicembre 2026: ripristinati i due file cartografici pubblici di Cronache dei Varchi, con hash identici agli originali, in [Mappa offline Campania](https://github.com/vincenzociriello91-hub/Release-Hub/releases/tag/mappa-campania). È una risorsa dati separata, non una release APK. Nessuna nuova compilazione.
 
+- 24 dicembre 2026: trasferiti gli strumenti pubblici [Odin telefono](https://github.com/vincenzociriello91-hub/Release-Hub/releases/tag/odin-telefono-tools-v1) e il pacchetto minimo [ClaudeCompagno 2.8.139](https://github.com/vincenzociriello91-hub/Release-Hub/releases/tag/claudecompagno-v2.8.139). Nessuna nuova installazione o esecuzione; il pacchetto è una verifica di migrazione, non un nuovo collaudo fisico.
+
 ## Regole tecniche
 - Una release per prodotto e versione, tag `<app>-v<versionCode>` e nome asset esplicito; non usare un `latest` globale per tutte le applicazioni.
 - Verificare package, versionCode, SHA-256, dimensioni e certificato di firma. Per i moduli Magisk, verificare ID, versione e hash.
