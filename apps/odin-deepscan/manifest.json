@@ -1,15 +1,14 @@
 {
   "schema": "odin-deepscan-update-v1",
   "package": "io.odindeepscan.app",
-  "version_code": 23,
-  "version_name": "2.0.3",
-  "sha256": "54577bc1ccf0c1f135c231ed64483a3139bea95bb51d14fafc033cbacafd1c6d",
-  "size_bytes": 66293,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.3/Odin-DeepScan-2.0.3.apk",
+  "version_code": 24,
+  "version_name": "2.0.4",
+  "sha256": "818c730ae59ef58ac61b6a675942b27389b086c4e2566d1028842d0b176f5f69",
+  "size_bytes": 70389,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.4/Odin-DeepScan-2.0.4.apk",
   "changelog": [
-    "Completa misure mancanti: archiviazione, RAM e GPU con pause di raffreddamento.",
-    "Test individuali e misurazione dello stato della ventola, eventuale tachimetro.",
-    "Esito indipendente per ogni fase, senza alterare protezioni termiche.",
-    "Conservazione più robusta del collegamento privato dopo aggiornamenti."
+    "Monitoraggio di sessioni reali fino a 5 minuti anche mentre giochi, con notifica visibile.",
+    "Rilevazioni di temperatura, ventola, carico, RAM, batteria e rete.",
+    "Interruzione manuale, stato persistente e conservazione della configurazione privata."
   ]
 }
