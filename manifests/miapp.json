@@ -1,0 +1,11 @@
+{
+  "schema": "release-hub-apk-v1",
+  "repositoryId": 1441792562,
+  "app": "miapp",
+  "packageName": "com.vincenzo.kindrednest",
+  "versionCode": 57,
+  "sizeBytes": 14748246,
+  "sha256": "dd171daf6290e17b20498510bb438bac4f6eeba021506154b606bc7fb01c7f32",
+  "signerSha256": "9700b1a7541885e73cc5f72a4596aebd7024614c24119e2e20eb02ed9015268f",
+  "downloadUrl": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/miapp-v57/KindredNest.apk"
+}

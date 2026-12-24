@@ -7,6 +7,16 @@
       "versionCode": 25,
       "manifestPath": "manifests/obdtool.json",
       "manifestSha256": "94372256efeb2931c288a6e9cc169f1cb8c0c02c209b934452158e41db04330f"
+    },
+    "dronetool": {
+      "versionCode": 84,
+      "manifestPath": "manifests/dronetool.json",
+      "manifestSha256": "719ef4299bff459cf2d0ff80501199c62ce9584ed743c67f76c8e49c965e3f26"
+    },
+    "miapp": {
+      "versionCode": 57,
+      "manifestPath": "manifests/miapp.json",
+      "manifestSha256": "42c20fb5482082c52b3d510e6c1604d71e62b3c26466bccdf42cc7fd28c9b434"
     }
   }
 }

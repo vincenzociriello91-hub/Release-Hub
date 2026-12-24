@@ -1,0 +1,11 @@
+{
+  "schema": "release-hub-apk-v1",
+  "repositoryId": 1441792562,
+  "app": "dronetool",
+  "packageName": "com.vincenzo.dronetool",
+  "versionCode": 84,
+  "sizeBytes": 3069045,
+  "sha256": "f7f7d34ba4073ed398c8308acdf0a8ddd455765c63f2c7405f118f34043be887",
+  "signerSha256": "34ed78f7ccb4203e28a2d160f3eba28244e3c961df2aca8d02847fd26fa87875",
+  "downloadUrl": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/dronetool-v84/DroneTool.apk"
+}
