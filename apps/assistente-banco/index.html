@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b6c3f">
+<meta name="description" content="Assistente da banco per materiale elettrico: catalogo, equivalenze, scanner, calcoli e reparti.">
+<title>Assistente Banco</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=ac_unit,account_tree,add,add_a_photo,arrow_back,auto_awesome,barcode_scanner,bolt,cable,calculate,check_circle,checklist,close,compare_arrows,delete,document_scanner,electric_meter,electrical_services,error,format_size,forum,garage,handyman,home_iot_device,info,inventory_2,lightbulb,linear_scale,meeting_room,mic,mode_fan,photo_camera,power,print,receipt_long,remove,search,security,sell,settings_input_component,share,shield,solar_power,star,stop_circle,storefront,sync_alt,table_rows,videocam,visibility,wifi_off&display=block">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="icon.svg" alt=""><span>Assistente Banco</span></div>
+  <div class="row" style="margin:0"><span id="netstate" class="chip" hidden><span class="msr" aria-hidden="true">wifi_off</span> Offline</span><button id="btnBanco" class="btn-aa" title="Modalità banco: testo grande e contrasto forte" aria-label="Modalità banco" aria-pressed="false"><span class="msr" aria-hidden="true">visibility</span></button><button id="btnAa" class="btn-aa" title="Dimensione testo" aria-label="Dimensione testo"><span class="msr" aria-hidden="true">format_size</span></button></div>
+</header>
+
+<div id="updatebar" class="updatebar" hidden>
+  <div><strong>Nuova versione disponibile</strong><div id="updatenotes" class="small"></div></div>
+  <button id="btnUpdate" class="btn filled">Aggiorna</button>
+</div>
+
+<main>
+<!-- ================= CERCA ================= -->
+<section id="tab-cerca" class="tab active" aria-label="Cerca">
+  <div class="hero-cerca">
+    <h1 class="display">Cosa cerca il cliente?</h1>
+    <p class="hint">Chiedi quello che ti serve con parole tue, anche se non sei del mestiere: «mi serve una presa in più in camera», «che lampadina metto in cucina?». Oppure scrivi un codice o inquadra il codice a barre.</p>
+  </div>
+  <div class="card searchcard">
+    <div class="searchrow">
+      <span class="msr searchico" aria-hidden="true">search</span>
+      <input id="q" type="search" placeholder="Chiedi quello che ti serve…" enterkeyhint="search" aria-label="Cerca">
+      <button id="btnVoce" class="btn tonal" title="Cerca a voce" aria-label="Cerca a voce"><span class="msr" aria-hidden="true">mic</span></button>
+      <button id="btnScan" class="btn tonal" title="Scansiona codice a barre" aria-label="Scansiona codice a barre"><span class="msr" aria-hidden="true">barcode_scanner</span></button>
+    </div>
+  </div>
+  <div id="catStats" class="small"></div>
+  <div id="benvenuto" class="card benvenuto" hidden>
+    <h2 style="margin-bottom:.4rem">Benvenuto 👋</h2>
+    <ul class="ref">
+      <li><strong>Cerca</strong>: scrivi un codice o cosa ti serve, oppure inquadra il codice a barre.</li>
+      <li><strong>Preventivo</strong>: premi Ascolto e l'app scrive da sola i materiali che chiede il cliente.</li>
+      <li><strong>Strumenti</strong>: calcoli pronti, ad esempio che cavo serve per un forno.</li>
+      <li><strong>Reparti</strong>: marche e consigli per ogni tipo di prodotto.</li>
+    </ul>
+    <div class="row"><span class="small">Il pulsante in alto a destra ingrandisce il testo.</span><button id="btnBenvenuto" class="btn filled">Ho capito</button></div>
+  </div>
+  <div id="scanner" class="card" hidden>
+    <video id="video" playsinline muted></video>
+    <div class="row"><span id="scanMsg" class="small">Inquadra il codice a barre</span><button id="btnStopScan" class="btn">Chiudi</button></div>
+  </div>
+  <div id="results"></div>
+  <details class="card">
+    <summary>Gestisci catalogo (importa listino)</summary>
+    <p class="small">Excel o CSV. Il listino resta solo su questo dispositivo. Colonne riconosciute: <code>codice</code>, <code>descrizione</code>, <code>marca</code>, <code>ean</code>, <code>categoria</code>, <code>prezzo</code>, <code>gruppo</code> (stesso gruppo = equivalenti).</p>
+    <input id="fileImport" type="file" accept=".csv,.xlsx,.xls,.txt" aria-label="Scegli listino">
+    <div class="row"><button id="btnTemplate" class="btn">Scarica modello CSV</button><button id="btnClearCat" class="btn danger">Svuota catalogo</button></div>
+    <div id="importMsg" class="small"></div>
+  </details>
+</section>
+
+<!-- ================= PREVENTIVO ================= -->
+<section id="tab-preventivo" class="tab" aria-label="Preventivo">
+  <h1>Preventivo</h1>
+  <div class="azioni-banco">
+    <button id="btnAscolto" class="btn-ascolto"><span class="msr" aria-hidden="true">mic</span><span class="lbl">Ascolto</span></button>
+    <div class="azioni-lato">
+      <button id="btnKit" class="btn tonal big"><span class="msr" aria-hidden="true">inventory_2</span> Kit pronti</button>
+      <button id="btnFoto" class="btn tonal big"><span class="msr" aria-hidden="true">photo_camera</span> Foto pezzo</button>
+      <button id="btnLista" class="btn tonal big"><span class="msr" aria-hidden="true">document_scanner</span> Foto lista</button>
+    </div>
+  </div>
+  <p class="small">Prima di premere Ascolto dì al cliente: <em>«mi segno il materiale, va bene?»</em>. L'audio non viene salvato: restano solo materiali e quantità.</p>
+  <div id="ascoltoBox" class="card" hidden>
+    <p id="ascoltoStato" class="hint"></p>
+    <div id="ascoltoLista"></div>
+    <button id="ascoltoAggiungi" class="btn filled" hidden>Aggiungi al preventivo</button>
+  </div>
+  <div id="kitBox" class="card" hidden>
+    <div class="grid2">
+      <label>Cosa deve fare<select id="kitSel"></select></label>
+      <label>Serie civile<select id="kitSerie"></select></label>
+      <label>Quanti punti<input id="kitPunti" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label>Distanza media dal quadro (m)<input id="kitDist" type="number" min="0" value="8" inputmode="decimal"></label>
+    </div>
+    <div id="kitAnteprima"></div>
+    <button id="kitAggiungi" class="btn filled">Aggiungi al preventivo</button>
+  </div>
+  <div id="listaBox" class="card" hidden>
+    <p id="listaConta" class="small"></p>
+    <div id="listaThumbs" class="thumbs"></div>
+    <div class="row">
+      <label class="btn tonal file-btn"><span class="msr" aria-hidden="true">add_a_photo</span> Aggiungi pagina<input id="listaInput" type="file" accept="image/*" capture="environment" multiple hidden></label>
+      <button id="btnLeggiLista" class="btn filled" disabled>Leggi lista</button>
+    </div>
+    <p id="listaStato" class="hint" aria-live="polite"></p>
+    <div id="listaRighe"></div>
+    <button id="listaAggiungi" class="btn filled" hidden>Aggiungi al preventivo</button>
+  </div>
+  <div id="fotoBox" class="card" hidden>
+    <p id="fotoConta" class="small"></p>
+    <div id="fotoThumbs" class="thumbs"></div>
+    <div class="row">
+      <label class="btn tonal file-btn"><span class="msr" aria-hidden="true">add_a_photo</span> Aggiungi foto<input id="fotoInput" type="file" accept="image/*" capture="environment" multiple hidden></label>
+      <button id="btnRiconosci" class="btn filled" disabled>Riconosci</button>
+    </div>
+    <div id="fotoRisultato"></div>
+  </div>
+  <div class="card">
+    <label>Cliente (facoltativo)<input id="prevCliente" placeholder="Nome o cantiere" autocomplete="off"></label>
+    <form id="formRiga" class="riga-form">
+      <input name="desc" placeholder="Articolo, es. 3 prese schuko" aria-label="Articolo" autocomplete="off">
+      <input name="qta" inputmode="decimal" placeholder="Q.tà" aria-label="Quantità">
+      <select name="um" aria-label="Unità"><option value="">u.m.</option><option value="pz">pz</option><option value="m">m</option><option value="conf">conf</option></select>
+      <button class="btn filled" aria-label="Aggiungi"><span class="msr" aria-hidden="true">add</span></button>
+    </form>
+  </div>
+  <div id="prevLista"></div>
+  <div id="prevSugg"></div>
+  <div id="dimenticato" hidden></div>
+  <div class="azioni-prev">
+    <button id="btnDimenticato" class="btn tonal"><span class="msr" aria-hidden="true">checklist</span> Ho dimenticato qualcosa?</button>
+    <button id="btnCondividi" class="btn tonal"><span class="msr" aria-hidden="true">share</span> Condividi</button>
+    <button id="btnStampa" class="btn tonal"><span class="msr" aria-hidden="true">print</span> Stampa / PDF</button>
+    <button id="btnSvuota" class="btn"><span class="msr" aria-hidden="true">delete</span> Svuota</button>
+  </div>
+</section>
+
+<!-- ================= STRUMENTI ================= -->
+<section id="tab-strumenti" class="tab" aria-label="Strumenti">
+  <div data-list>
+    <h1>Strumenti</h1>
+    <p class="hint">Risposte pronte alle domande più comuni.</p>
+    <div class="tiles">
+      <button class="tile" data-open="linea" style="--h:145"><span class="tile-ico"><span class="msr" aria-hidden="true">bolt</span></span><span class="tile-t">Che cavo serve?</span><span class="tile-s">Che cavo serve per forno, clima, auto…</span></button>
+      <button class="tile" data-open="tubo" style="--h:150"><span class="tile-ico"><span class="msr" aria-hidden="true">linear_scale</span></span><span class="tile-t">Tubo / corrugato</span><span class="tile-s">Che tubo serve per i fili</span></button>
+      <button class="tile" data-open="clima" style="--h:190"><span class="tile-ico"><span class="msr" aria-hidden="true">ac_unit</span></span><span class="tile-t">Climatizzatore</span><span class="tile-s">Che potenza serve per la stanza</span></button>
+      <button class="tile" data-open="luce" style="--h:45"><span class="tile-ico"><span class="msr" aria-hidden="true">lightbulb</span></span><span class="tile-t">Illuminazione</span><span class="tile-s">Quanta luce serve</span></button>
+      <button class="tile" data-open="conv" style="--h:265"><span class="tile-ico"><span class="msr" aria-hidden="true">sync_alt</span></span><span class="tile-t">Conversioni</span><span class="tile-s">Da kW ad ampere e viceversa</span></button>
+      <button class="tile" data-open="contatore" style="--h:25"><span class="tile-ico"><span class="msr" aria-hidden="true">electric_meter</span></span><span class="tile-t">Contatore</span><span class="tile-s">Quando salta la corrente</span></button>
+      <button class="tile" data-open="schemi" style="--h:20"><span class="tile-ico"><span class="msr" aria-hidden="true">account_tree</span></span><span class="tile-t">Schemi</span><span class="tile-s">Come si collega deviatore, invertitore, relè</span></button>
+      <button class="tile" data-open="stanze" style="--h:95"><span class="tile-ico"><span class="msr" aria-hidden="true">meeting_room</span></span><span class="tile-t">Punti per stanza</span><span class="tile-s">Quante prese e luci a norma</span></button>
+      <button class="tile" data-open="lampade" style="--h:55"><span class="tile-ico"><span class="msr" aria-hidden="true">lightbulb</span></span><span class="tile-t">Lampadine</span><span class="tile-s">Attacchi, watt e lumen, colore</span></button>
+      <button class="tile" data-open="serie" style="--h:240"><span class="tile-ico"><span class="msr" aria-hidden="true">compare_arrows</span></span><span class="tile-t">Equivalenze serie</span><span class="tile-s">Stesso frutto in un'altra marca</span></button>
+      <button class="tile" data-open="codici" style="--h:330"><span class="tile-ico"><span class="msr" aria-hidden="true">sell</span></span><span class="tile-t">Codici gestionale</span><span class="tile-s">Triple fornitori e famiglie</span></button>
+      <button class="tile" data-open="promemoria" style="--h:215"><span class="tile-ico"><span class="msr" aria-hidden="true">checklist</span></span><span class="tile-t">Parole semplici</span><span class="tile-s">Cosa vuol dire salvavita, mm², IP…</span></button>
+    </div>
+  </div>
+
+  <div class="view" data-view="linea" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Che cavo serve?</h1></div>
+    <p class="hint">Scopri che cavo, interruttore e salvavita servono. Tocca cosa devi alimentare:</p>
+    <div id="presets" class="chips">
+      <button class="chip-btn" data-carico="prese" data-kw="3">Prese di una stanza</button>
+      <button class="chip-btn" data-carico="luce" data-kw="1">Luci</button>
+      <button class="chip-btn" data-carico="resistivo" data-kw="3">Forno</button>
+      <button class="chip-btn" data-carico="resistivo" data-kw="7.4">Piano a induzione</button>
+      <button class="chip-btn" data-carico="inverter" data-kw="2.2">Lavatrice</button>
+      <button class="chip-btn" data-carico="inverter" data-kw="1.5">Condizionatore</button>
+      <button class="chip-btn" data-carico="resistivo" data-kw="1.5">Scaldabagno</button>
+      <button class="chip-btn" data-carico="inverter" data-kw="4">Pompa di calore</button>
+      <button class="chip-btn" data-carico="wallbox" data-kw="7.4">Auto elettrica</button>
+    </div>
+    <form id="formCavi" class="card grid" autocomplete="off">
+      <label class="wide">Cosa alimenta la linea
+        <select name="carico">
+          <option value="prese">Prese / uso generale</option>
+          <option value="luce">Illuminazione</option>
+          <option value="resistivo">Forno, piano cottura, scaldabagno</option>
+          <option value="inverter">Pompa di calore, clima, lavatrice (inverter)</option>
+          <option value="motore">Motore / spunto forte</option>
+          <option value="wallbox">Wallbox ricarica auto</option>
+        </select>
+      </label>
+      <label>Impianto
+        <select name="sistema"><option value="mono">Casa (230 V)</option><option value="tri">Trifase (400 V)</option></select>
+      </label>
+      <label>Distanza dal quadro (m)<input name="L" type="number" inputmode="decimal" step="1" min="1" value="20"></label>
+      <label>Potenza (kW)<input name="kw" type="number" inputmode="decimal" step="0.01" min="0" value="3"></label>
+      <label>Ampere (se li sai)<input name="amp" type="number" inputmode="decimal" step="0.1" min="0" placeholder="facoltativo"></label>
+      <details class="wide adv">
+        <summary>Per il tecnico (posa, tipo di cavo, temperatura)</summary>
+        <div class="grid" style="margin-top:.5rem">
+          <label class="wide">Cavo
+            <select name="isolante"><option value="PVC">PVC 70 °C (FS17, N07V-K)</option><option value="EPR">EPR/XLPE 90 °C (FG16, FG17)</option></select>
+          </label>
+          <label class="wide">Posa
+            <select name="posa"></select>
+          </label>
+          <label>cos φ<input name="cosphi" type="number" inputmode="decimal" step="0.01" min="0.5" max="1" value="0.95"></label>
+          <label>Conduttori caricati
+            <select name="conduttori"><option value="2">2 (mono)</option><option value="3">3 (tri)</option></select>
+          </label>
+          <label>Temp. ambiente °C
+            <select name="temp"><option>20</option><option>25</option><option selected>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select>
+          </label>
+          <label>Circuiti nel tubo<input name="circuiti" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+          <label>Caduta max (%)<input name="cdt" type="number" inputmode="decimal" step="0.5" min="1" max="10" value="4"></label>
+        </div>
+      </details>
+    </form>
+    <div id="outCavi" class="card result" aria-live="polite"></div>
+  </div>
+
+  <div class="view" data-view="tubo" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Tubo / corrugato</h1></div>
+    <p class="hint">Scrivi quanti fili devono passare nel tubo: ti dico che tubo serve.</p>
+    <div class="card"><div id="tuboRows" class="grid"></div><div id="tuboOut" class="big"></div></div>
+  </div>
+
+  <div class="view" data-view="clima" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Climatizzatore</h1></div>
+    <p class="hint">Scrivi quanto è grande la stanza: ti dico che condizionatore serve.</p>
+    <div class="card">
+      <div class="grid">
+        <label>Superficie (m²)<input id="btuMq" type="number" inputmode="decimal" value="20"></label>
+        <label>Altezza soffitto (m)<input id="btuH" type="number" inputmode="decimal" step="0.1" value="2.7"></label>
+        <label class="wide">Esposizione<select id="btuEsp"><option value="0.9">Poco soleggiata / nord</option><option value="1" selected>Normale</option><option value="1.2">Molto soleggiata / ultimo piano</option><option value="1.3">Ultimo piano al sole, tante vetrate</option></select></label>
+      </div>
+      <div id="btuOut" class="big"></div>
+    </div>
+    <p class="small">Per ambienti particolari serve il calcolo del tecnico. Marche e serie: Reparti → Condizionatori.</p>
+  </div>
+
+  <div class="view" data-view="luce" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Illuminazione</h1></div>
+    <p class="hint">Scegli la stanza e quanto è grande: ti dico quanta luce serve.</p>
+    <div class="card">
+      <div class="grid">
+        <label class="wide">Ambiente<select id="luxRoom"></select></label>
+        <label>Superficie (m²)<input id="luxMq" type="number" inputmode="decimal" value="15"></label>
+        <label>Efficienza LED (lm/W)<input id="luxEff" type="number" inputmode="decimal" value="100"></label>
+      </div>
+      <div id="luxOut" class="big"></div>
+    </div>
+  </div>
+
+  <div class="view" data-view="conv" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Conversioni</h1></div>
+    <p class="hint">Da potenza a corrente e viceversa.</p>
+    <div class="card">
+      <div class="grid">
+        <label>Valore<input id="cvVal" type="number" inputmode="decimal" step="any" value="3"></label>
+        <label>Converti
+          <select id="cvType"><option value="kwA">kW → A</option><option value="aKw">A → kW</option><option value="hpKw">CV → kW</option><option value="kvaKw">kVA → kW</option></select>
+        </label>
+        <label>Sistema<select id="cvSis"><option value="mono">Mono 230 V</option><option value="tri">Tri 400 V</option></select></label>
+        <label>cos φ<input id="cvCos" type="number" inputmode="decimal" step="0.01" value="1"></label>
+      </div>
+      <div id="cvOut" class="big"></div>
+    </div>
+  </div>
+
+  <div class="view" data-view="contatore" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Contatore</h1></div>
+    <p class="hint">Quanta corrente puoi usare insieme prima che salti il contatore.</p>
+    <div class="card">
+      <div class="grid"><label>Potenza impegnata (kW)<select id="ctKw"><option>3</option><option>4.5</option><option selected>6</option><option>10</option><option>15</option></select></label></div>
+      <div id="ctOut"></div>
+    </div>
+  </div>
+
+  <div class="view" data-view="codici" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Codici gestionale</h1></div>
+    <p class="hint">Triple dei fornitori e codici di ricerca del gestionale Elettrocampania.</p>
+    <div class="card" id="codNoData">
+      <p>Nessun codice caricato. Importa il file <code>codici-elettrocampania.json</code>.</p>
+      <input id="codImport" type="file" accept=".json,application/json" aria-label="Importa codici">
+      <div id="codMsg" class="small"></div>
+    </div>
+    <div id="codData" hidden>
+      <div class="card"><input id="codQ" type="search" placeholder="Filtra (es. Siemens, SIE, salvamotore)" aria-label="Filtra codici"></div>
+      <div id="codLista"></div>
+      <details class="card"><summary>Aggiorna i codici da file</summary>
+        <input id="codImport2" type="file" accept=".json,application/json" aria-label="Sostituisci codici">
+        <div class="row"><button id="codClear" class="btn">Torna ai codici predefiniti</button></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="view" data-view="schemi" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Schemi di collegamento</h1></div>
+    <div id="guidaSchemi"></div>
+  </div>
+
+  <div class="view" data-view="stanze" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Punti per stanza</h1></div>
+    <div id="guidaStanze"></div>
+  </div>
+
+  <div class="view" data-view="lampade" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Lampadine</h1></div>
+    <div id="guidaLampade"></div>
+  </div>
+
+  <div class="view" data-view="serie" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Equivalenze serie civili</h1></div>
+    <div id="guidaSerie"></div>
+  </div>
+
+  <div class="view" data-view="promemoria" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1>Promemoria e parole semplici</h1></div>
+    <div class="card"><div id="promemoria"></div></div>
+  </div>
+</section>
+
+<!-- ================= REPARTI ================= -->
+<section id="tab-reparti" class="tab" aria-label="Reparti">
+  <div data-list>
+    <h1>Reparti</h1>
+    <p class="hint">Tocca un reparto per vedere marche e consigli.</p>
+    <div class="card"><input id="repQ" type="search" placeholder="Filtra per marca o modello (es. Daikin, RK15)" aria-label="Filtra reparti"></div>
+    <div id="repartiLista" class="tiles"></div>
+  </div>
+  <div class="view" data-view="reparto" hidden>
+    <div class="viewhead"><button class="back" aria-label="Indietro"><span class="msr" aria-hidden="true">arrow_back</span></button><h1 id="repTitolo">Reparto</h1></div>
+    <div id="repDettaglio"></div>
+  </div>
+</section>
+
+<!-- ================= INFO ================= -->
+<section id="tab-info" class="tab" aria-label="Info">
+  <h1>Info</h1>
+  <div class="card">
+    <div class="row" style="margin-top:0"><strong>Versione <span id="ver"></span></strong><button id="btnCheck" class="btn tonal">Cerca aggiornamenti</button></div>
+    <button id="btnInstall" class="btn filled" hidden style="margin-top:.6rem">Installa l'app</button>
+    <p class="small">Su Android: menu di Chrome → <em>Installa app</em>. Su PC: icona di installazione nella barra degli indirizzi.</p>
+  </div>
+  <div class="card">
+    <label class="switch-row"><span><strong>Modalità banco</strong><br><span class="small">Testo più grande e contrasto forte, leggibile anche girando lo schermo verso il cliente.</span></span><input id="togBanco" type="checkbox" role="switch"></label>
+  </div>
+  <details class="card">
+    <summary>Chiave Gemini personale (facoltativa)</summary>
+    <p class="small">Non serve: assistente, foto del pezzo e Ascolto funzionano già. Inseriscila solo se vuoi usare una tua chiave (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>); resta solo su questo dispositivo.</p>
+    <form id="formGemini" class="grid2">
+      <label>Chiave Gemini<input id="gemKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+      <label>Modello<input id="gemModello" placeholder="gemini-flash-latest" autocomplete="off"></label>
+      <button class="btn filled">Salva</button><span id="gemMsg" class="small"></span>
+    </form>
+  </details>
+  <details class="card"><summary>Novità</summary><div id="changelog"></div></details>
+  <details class="card"><summary>Schermo rilevato</summary><p class="small" id="schermoInfo"></p></details>
+  <details class="card" open>
+    <summary>Rapporti</summary>
+    <p class="small">L'app registra cosa succede (errori compresi) in rapporti cifrati: solo lo sviluppatore può leggerli. Contengono anche le domande scritte nella ricerca, per migliorare le risposte. Non contengono il tuo listino né l'audio.</p>
+    <div class="row"><button id="btnInviaOra" class="btn filled">Invia ora</button><button id="btnReport" class="btn">Salva rapporto</button><span id="repInfo" class="small"></span></div>
+  </details>
+  <p class="small disclaimer">I calcoli sono indicativi (IEC 60364-5-52, CEI-UNEL 35024/1, CEI 64-8) e servono per orientare il cliente. Il dimensionamento definitivo spetta all'installatore o al progettista.</p>
+</section>
+</main>
+
+<nav class="bottombar" role="tablist">
+  <button data-tab="cerca" class="active" role="tab"><span class="ico"><span class="msr" aria-hidden="true">search</span></span><span>Cerca</span></button>
+  <button data-tab="preventivo" role="tab"><span class="ico"><span class="msr" aria-hidden="true">receipt_long</span><span class="badge" hidden></span></span><span>Preventivo</span></button>
+  <button data-tab="strumenti" role="tab"><span class="ico"><span class="msr" aria-hidden="true">calculate</span></span><span>Strumenti</span></button>
+  <button data-tab="reparti" role="tab"><span class="ico"><span class="msr" aria-hidden="true">storefront</span></span><span>Reparti</span></button>
+  <button data-tab="info" role="tab"><span class="ico"><span class="msr" aria-hidden="true">info</span></span><span>Info</span></button>
+</nav>
+<div id="snackbar" class="snackbar" role="status" hidden><span></span><button class="btn">Annulla</button></div>
+<div id="stampa" class="solo-stampa" aria-hidden="true"></div>
+
+<script src="calc.js"></script>
+<script src="reparti.js"></script>
+<script src="schede.js"></script>
+<script src="codici.js"></script>
+<script src="domande.js"></script>
+<script src="guida.js"></script>
+<script src="app.js"></script>
+<script src="banco.js"></script>
+</body>
+</html>
