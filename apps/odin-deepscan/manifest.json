@@ -1,14 +1,14 @@
 {
   "schema": "odin-deepscan-update-v1",
   "package": "io.odindeepscan.app",
-  "version_code": 24,
-  "version_name": "2.0.4",
-  "sha256": "818c730ae59ef58ac61b6a675942b27389b086c4e2566d1028842d0b176f5f69",
-  "size_bytes": 70389,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.4/Odin-DeepScan-2.0.4.apk",
+  "version_code": 25,
+  "version_name": "2.0.5",
+  "sha256": "d9ebcf34fc8c0b60b9f13d130ce4ff366e2b154a36f630307700a2373a6510fc",
+  "size_bytes": 78581,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.5/Odin-DeepScan-2.0.5.apk",
   "changelog": [
-    "Monitoraggio di sessioni reali fino a 5 minuti anche mentre giochi, con notifica visibile.",
-    "Rilevazioni di temperatura, ventola, carico, RAM, batteria e rete.",
-    "Interruzione manuale, stato persistente e conservazione della configurazione privata."
+    "Ponte per rapporti automatici Odin Adaptive.",
+    "Coda privata, invio autenticato in background e stato disattivabile.",
+    "Conserva l'associazione privata esistente; nessun token nell'APK generico."
   ]
 }
