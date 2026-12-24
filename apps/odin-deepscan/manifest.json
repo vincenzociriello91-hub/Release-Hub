@@ -1,14 +1,15 @@
 {
   "schema": "odin-deepscan-update-v1",
   "package": "io.odindeepscan.app",
-  "version_code": 22,
-  "version_name": "2.0.2",
-  "sha256": "6010401e92f23500f2cc4de1fd291244b657fd69115176e00c58c371b025b006",
+  "version_code": 23,
+  "version_name": "2.0.3",
+  "sha256": "54577bc1ccf0c1f135c231ed64483a3139bea95bb51d14fafc033cbacafd1c6d",
   "size_bytes": 66293,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.2/Odin-DeepScan-2.0.2.apk",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.3/Odin-DeepScan-2.0.3.apk",
   "changelog": [
-    "Report già associati nelle copie personali; associazione conservata negli aggiornamenti futuri.",
-    "Controllo aggiornamenti in-app con changelog e verifiche di firma, pacchetto, versione e SHA-256.",
-    "Nuova interfaccia scura da console, icona dedicata e diagnostica fino a 64 sensori termici."
+    "Completa misure mancanti: archiviazione, RAM e GPU con pause di raffreddamento.",
+    "Test individuali e misurazione dello stato della ventola, eventuale tachimetro.",
+    "Esito indipendente per ogni fase, senza alterare protezioni termiche.",
+    "Conservazione più robusta del collegamento privato dopo aggiornamenti."
   ]
 }
