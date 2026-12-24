@@ -1,0 +1,12 @@
+{
+  "schema": "odin-deepscan-update-v1",
+  "package": "io.odindeepscan.app",
+  "version_code": 20,
+  "version_name": "2.0.0",
+  "sha256": "0f38c535089fffd377c79acccb3e380f2932b5ef3a72718fcef51fc6fe44c17f",
+  "size_bytes": 58045,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-deepscan-v2.0.0/Odin-DeepScan-2.0.0.apk",
+  "changelog": [
+    "Prima anteprima tecnica: diagnostica root in sola lettura e benchmark controllati."
+  ]
+}
