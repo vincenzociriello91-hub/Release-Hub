@@ -17,6 +17,11 @@
       "versionCode": 57,
       "manifestPath": "manifests/miapp.json",
       "manifestSha256": "42c20fb5482082c52b3d510e6c1604d71e62b3c26466bccdf42cc7fd28c9b434"
+    },
+    "tagly": {
+      "versionCode": 49,
+      "manifestPath": "manifests/tagly.json",
+      "manifestSha256": "9daf06b96402c5da8051cb2a28aaa38122cbbc73b0e5121e8452489c46fbd1b4"
     }
   }
 }

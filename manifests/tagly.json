@@ -1,0 +1,11 @@
+{
+  "schema": "release-hub-apk-v1",
+  "repositoryId": 1441792562,
+  "app": "tagly",
+  "packageName": "com.vincenzo.tagly",
+  "versionCode": 49,
+  "sizeBytes": 53427784,
+  "sha256": "34bb0416d0ce779cc863a5b35c2c6f929212edb31832c89b6eff12984eaa8169",
+  "signerSha256": "de3fa12d7ad8a569f61983c7d6cce663f1ac3267fc83e92903c54c641136865f",
+  "downloadUrl": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/tagly-v49/Tagly.apk"
+}
