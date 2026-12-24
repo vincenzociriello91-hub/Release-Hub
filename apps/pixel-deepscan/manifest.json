@@ -1,0 +1,14 @@
+{
+  "schema": "pixel-deepscan-update-v1",
+  "package": "io.pixeldeepscan.v2.app",
+  "version_code": 200,
+  "version_name": "2.0.0",
+  "sha256": "7c7d1d4252287b128f9a53c228abdf0a09c7381a427a1d5bc3805ca4ac197877",
+  "size_bytes": 53895,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-deepscan-v2.0.0/Pixel-DeepScan-2.0.0.apk",
+  "changelog": [
+    "Diagnostica nativa Android in sola lettura e senza root.",
+    "Benchmark CPU, RAM, archiviazione e GPU sintetica.",
+    "Sessioni reali con notifica, report privati e aggiornamenti verificati."
+  ]
+}
