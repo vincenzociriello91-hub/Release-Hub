@@ -1,3 +1,10 @@
+# Odin Adaptive 0.2.1-alpha
+
+- 52 serie di diagnostica automatica in sola lettura (RAM, CPU/GPU, disco, rete, batteria, termiche, display, endpoint audio e input, stato aggregato del sistema, SDK).
+- Risolve i report standby con intervallo fino a 600 secondi; separa segmenti dopo sospensioni lunghe e mantiene la coda preesistente.
+- Protezione GPU invariata; nessun intervento sulle impostazioni RAM. I test fisici di tasti e casse rimangono volontari; dati non esposti dal sistema restano sconosciuti.
+- Aggiornare in Magisk e riavviare. Associazione privata conservata.
+
 # Odin Adaptive 0.2.0-alpha
 - Primo collaudo attivo: nei giochi riconosciuti, dopo tre misure consecutive >=80 °C SoC o >=42 °C batteria, limite GPU 680→615 MHz se condizioni del kernel verificate.
 - Rientro al limite originale dopo sei misure <=73 °C SoC e <=39 °C batteria o cambio attività; se altro controllore cambia il limite non viene sovrascritto.

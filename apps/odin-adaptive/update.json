@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0-alpha",
-  "versionCode": 4,
-  "zipUrl": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-adaptive-v0.2.0/Odin-Adaptive-0.2.0.zip",
+  "version": "0.2.1-alpha",
+  "versionCode": 5,
+  "zipUrl": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-adaptive-v0.2.1/Odin-Adaptive-0.2.1.zip",
   "changelog": "https://raw.githubusercontent.com/vincenzociriello91-hub/Release-Hub/main/apps/odin-adaptive/changelog.md"
 }
