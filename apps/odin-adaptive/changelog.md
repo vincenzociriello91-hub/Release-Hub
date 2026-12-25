@@ -1,3 +1,10 @@
+# Odin Adaptive 0.2.4-alpha (25 dicembre 2026)
+
+- Protezione GPU reversibile: 615 MHz sui dispositivi/build verificati; interviene a 80 °C, dopo due campioni a 76 °C o a 75 °C con stato raffreddamento zero confermato. Ripristino dopo sei campioni ≤70 °C e batteria ≤39 °C oppure all'uscita dal gioco. Soglie sperimentali, protezioni originali intatte.
+- Protezione aggiuntiva operativa anche con coda report piena. Sensori non validi non ripristinano un limite già applicato durante il gioco.
+- 94 serie diagnostiche; due letture coerenti dello stato software ventola e tachimetro RPM solo se univoco. Stato software non prova rotazione. Nessuna scrittura alla ventola, CPU, RAM o tensioni.
+- Associazione e coda preservate; compatibilità con report precedenti. Compilazione cloud, test e firma originale verificati. Collaudo fisico da effettuare a carico moderato.
+
 # Odin Adaptive 0.2.3-alpha (25 dicembre 2026)
 
 - 92 serie: 14 contatori passivi TCP e UDP4/UDP6 (ritrasmissioni, errori, buffer). Nessun traffico di test o informazione su indirizzi/pacchetti. Non equivalgono a ping, jitter o RTT del cloud.
