@@ -1,3 +1,10 @@
+# Odin Adaptive 0.2.3-alpha (25 dicembre 2026)
+
+- 92 serie: 14 contatori passivi TCP e UDP4/UDP6 (ritrasmissioni, errori, buffer). Nessun traffico di test o informazione su indirizzi/pacchetti. Non equivalgono a ping, jitter o RTT del cloud.
+- Raccolta più leggera: stesso snapshot Wi-Fi, letture termiche dirette senza riuso e meno processi. Da confrontare sul dispositivo con 0.2.2.
+- Controllo GPU, RAM, CPU e ventola invariati; non cambia la rete. Associazione e coda preservate. Compilazione cloud e firma verificate, collaudo fisico da effettuare.
+- Descrittore firmato della release disponibile per futuri aggiornatori verificati; il flusso Magisk attuale rimane a conferma dell'utente.
+
 # Odin Adaptive 0.2.2-alpha (25 dicembre 2026)
 
 - Protezione GPU temporanea 680→615 MHz più reattiva: un campione SoC ≥85 °C o due consecutivi ≥80 °C, batteria ≥42 °C, oppure ≤20% in scarica durante il gioco. Ripristino graduale o uscita dal gioco; soglie sperimentali, protezioni originali intatte.
