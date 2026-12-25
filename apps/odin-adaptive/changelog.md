@@ -1,3 +1,9 @@
+# Odin Adaptive 0.2.2-alpha (25 dicembre 2026)
+
+- Protezione GPU temporanea 680→615 MHz più reattiva: un campione SoC ≥85 °C o due consecutivi ≥80 °C, batteria ≥42 °C, oppure ≤20% in scarica durante il gioco. Ripristino graduale o uscita dal gioco; soglie sperimentali, protezioni originali intatte.
+- 78 serie diagnostiche limitate: stato batteria, capacità, cicli, rete e I/O, display/HDR/luminosità quando esposti, audio e controller come conteggi, motivo del limite GPU e durata della raccolta. I valori assenti restano non disponibili.
+- Nessun overclock, nessuna modifica a CPU/RAM/ventola. Associazione privata e rapporti precedenti conservati. Test simulati e firma verificati; prova reale ancora necessaria. Non misuriamo ancora FPS, latenza di gioco o qualità dei singoli tasti/speaker.
+
 # Odin Adaptive 0.2.1-alpha
 
 - 52 serie di diagnostica automatica in sola lettura (RAM, CPU/GPU, disco, rete, batteria, termiche, display, endpoint audio e input, stato aggregato del sistema, SDK).
