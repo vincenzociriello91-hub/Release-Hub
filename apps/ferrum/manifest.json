@@ -1,16 +1,15 @@
 {
   "schema": "ferrum-update-v1",
   "package": "it.lilith.ferrum",
-  "version_code": 6,
-  "version_name": "0.4.0",
-  "sha256": "699ea994452625a5e277a9c4cbcd4f22bf87278b4c65cafa85f88c25a752ba35",
-  "size_bytes": 94089425,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.4.0/Ferrum-0.4.0.apk",
+  "version_code": 7,
+  "version_name": "0.5.0",
+  "sha256": "7a83ef8074982770f483e530ad957f2f0a8426644b205b7889c4d845e35df45c",
+  "size_bytes": 94105952,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.5.0/Ferrum-0.5.0.apk",
   "changelog": [
-    "Camminata guidata dalla distanza fisica, appoggio dei piedi con IK e correzione del mantello dopo l'animazione.",
-    "Collisioni dalle superfici visibili, svolte graduali, comandi multitocco indipendenti e camera anticompenetrazione.",
-    "Portale gotico-industriale, materiali e atmosfera rifiniti, chiusini a filo e attraversamento completo del varco.",
-    "78 test superati e 59 pose campionate dall'APK finale; layout 16:9 e 20:9 verificato.",
-    "Rapporti automatici e aggiornamenti preservati. La fluidità reale della 0.4.0 sul dispositivo resta da verificare."
+    "Nuovo pulsante Collaudo automatico: bot con 20 verifiche in sei fasi, movimento, camera, muri, lanterna, cancello e ripristino.",
+    "Rapporto finale dedicato con risultati, tempi, frame-time, memoria del motore, rendering, collisioni e misure dei piedi.",
+    "Invio prioritario e conferma del server; in assenza di rete conserva il rapporto e ritenta al prossimo avvio. Chiusura automatica al termine.",
+    "Collaudo effettivo della APK estratta: 20/20, uscita verificata; 44 test servizi, 60 backend, 45 regressioni. Prestazioni reali Android ancora da misurare."
   ]
 }
