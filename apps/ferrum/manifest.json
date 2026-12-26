@@ -1,15 +1,16 @@
 {
   "schema": "ferrum-update-v1",
   "package": "it.lilith.ferrum",
-  "version_code": 7,
-  "version_name": "0.5.0",
-  "sha256": "7a83ef8074982770f483e530ad957f2f0a8426644b205b7889c4d845e35df45c",
-  "size_bytes": 94105952,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.5.0/Ferrum-0.5.0.apk",
+  "version_code": 8,
+  "version_name": "0.6.0",
+  "sha256": "0374934865dc14920edad4e879cefd5b64974012cb961314f38a0811403597d9",
+  "size_bytes": 132750336,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.6.0/Ferrum-0.6.0.apk",
   "changelog": [
-    "Nuovo pulsante Collaudo automatico: bot con 20 verifiche in sei fasi, movimento, camera, muri, lanterna, cancello e ripristino.",
-    "Rapporto finale dedicato con risultati, tempi, frame-time, memoria del motore, rendering, collisioni e misure dei piedi.",
-    "Invio prioritario e conferma del server; in assenza di rete conserva il rapporto e ritenta al prossimo avvio. Chiusura automatica al termine.",
-    "Collaudo effettivo della APK estratta: 20/20, uscita verificata; 44 test servizi, 60 backend, 45 regressioni. Prestazioni reali Android ancora da misurare."
+    "Cavaliere e spada rielaborati dal modello originale di Piacenti, CC BY 3.0; rig e pesi adattati alle animazioni ACCAD.",
+    "Lanterna, lampade industriali, tubature, stufe e pietre da cinque modelli Poly Haven CC0. Tessuti ambientCG CC0.",
+    "Appoggio dei piedi adattato agli stivali e verificato in 59 pose; nessuna compenetrazione nelle quattro coppie di regioni controllate.",
+    "24/24 regressioni qualità, 21/21 percorso fisico, 20/20 collaudo dalla APK estratta; report valido e chiusura effettiva. Test fisico Android ancora da effettuare.",
+    "Report automatico, aggiornamento in app, changelog e firma originale mantenuti."
   ]
 }
