@@ -1,0 +1,16 @@
+{
+  "schema": "ferrum-update-v1",
+  "package": "it.lilith.ferrum",
+  "version_code": 3,
+  "version_name": "0.3.0",
+  "sha256": "784129e5ac8277e892fa3f6c4199f184649977d07cf6f635af1c4b56b1b472a9",
+  "size_bytes": 88574218,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.3.0/Ferrum-0.3.0.apk",
+  "changelog": [
+    "Locomozione da motion capture reale ACCAD, con appoggio dei piedi e mantello corretti.",
+    "Collisioni fisiche di cavaliere, muri, ostacoli e cancello; camera anticompenetrazione.",
+    "Pietra e ciottoli fotografici CC0, architettura e illuminazione riviste.",
+    "Rapporti tecnici automatici (copia associata) e controllo aggiornamenti con changelog.",
+    "Animazioni: Open Motion Project, ACCAD / The Ohio State University, CC BY 3.0 (adattate). Materiali Poly Haven CC0."
+  ]
+}
