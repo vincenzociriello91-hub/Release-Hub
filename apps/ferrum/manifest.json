@@ -1,15 +1,16 @@
 {
   "schema": "ferrum-update-v1",
   "package": "it.lilith.ferrum",
-  "version_code": 5,
-  "version_name": "0.3.2",
-  "sha256": "eb0bb324fc11260db50cb24ca26f59f079893ce6467b62a02af71aa4db153839",
-  "size_bytes": 104442769,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.3.2/Ferrum-0.3.2.apk",
+  "version_code": 6,
+  "version_name": "0.4.0",
+  "sha256": "699ea994452625a5e277a9c4cbcd4f22bf87278b4c65cafa85f88c25a752ba35",
+  "size_bytes": 94089425,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.4.0/Ferrum-0.4.0.apk",
   "changelog": [
-    "Primo rapporto tecnico automatico dopo 10 secondi, poi ogni 120 secondi.",
-    "Ultima conferma e motivo preciso degli errori; pulsante Invia rapporto ora.",
-    "Coda persistente, ritentativi, timeout e isolamento dei rapporti respinti dal server.",
-    "Scena e collisioni invariate; firma originale per aggiornamento senza disinstallare."
+    "Camminata guidata dalla distanza fisica, appoggio dei piedi con IK e correzione del mantello dopo l'animazione.",
+    "Collisioni dalle superfici visibili, svolte graduali, comandi multitocco indipendenti e camera anticompenetrazione.",
+    "Portale gotico-industriale, materiali e atmosfera rifiniti, chiusini a filo e attraversamento completo del varco.",
+    "78 test superati e 59 pose campionate dall'APK finale; layout 16:9 e 20:9 verificato.",
+    "Rapporti automatici e aggiornamenti preservati. La fluidità reale della 0.4.0 sul dispositivo resta da verificare."
   ]
 }
