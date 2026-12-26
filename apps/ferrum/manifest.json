@@ -1,17 +1,15 @@
 {
   "schema": "ferrum-update-v1",
   "package": "it.lilith.ferrum",
-  "version_code": 4,
-  "version_name": "0.3.1",
-  "sha256": "e8a597fc7084d252f9ec071281eafcfac2d651f90aa22d951489cebb84194c09",
-  "size_bytes": 104438673,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.3.1/Ferrum-0.3.1.apk",
+  "version_code": 5,
+  "version_name": "0.3.2",
+  "sha256": "eb0bb324fc11260db50cb24ca26f59f079893ce6467b62a02af71aa4db153839",
+  "size_bytes": 104442769,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.3.2/Ferrum-0.3.2.apk",
   "changelog": [
-    "Corretto l'avvio: incluse tutte le texture necessarie, verificato direttamente l'APK esportato.",
-    "Locomozione da motion capture reale ACCAD, con appoggio dei piedi e mantello corretti.",
-    "Collisioni fisiche di cavaliere, muri, ostacoli e cancello; camera anticompenetrazione.",
-    "Pietra e ciottoli fotografici CC0, architettura e illuminazione riviste.",
-    "Rapporti tecnici automatici (copia associata) e controllo aggiornamenti con changelog.",
-    "Animazioni: Open Motion Project, ACCAD / The Ohio State University, CC BY 3.0 (adattate). Materiali Poly Haven CC0."
+    "Primo rapporto tecnico automatico dopo 10 secondi, poi ogni 120 secondi.",
+    "Ultima conferma e motivo preciso degli errori; pulsante Invia rapporto ora.",
+    "Coda persistente, ritentativi, timeout e isolamento dei rapporti respinti dal server.",
+    "Scena e collisioni invariate; firma originale per aggiornamento senza disinstallare."
   ]
 }
