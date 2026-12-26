@@ -1,12 +1,13 @@
 {
   "schema": "ferrum-update-v1",
   "package": "it.lilith.ferrum",
-  "version_code": 3,
-  "version_name": "0.3.0",
-  "sha256": "784129e5ac8277e892fa3f6c4199f184649977d07cf6f635af1c4b56b1b472a9",
-  "size_bytes": 88574218,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.3.0/Ferrum-0.3.0.apk",
+  "version_code": 4,
+  "version_name": "0.3.1",
+  "sha256": "e8a597fc7084d252f9ec071281eafcfac2d651f90aa22d951489cebb84194c09",
+  "size_bytes": 104438673,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/ferrum-v0.3.1/Ferrum-0.3.1.apk",
   "changelog": [
+    "Corretto l'avvio: incluse tutte le texture necessarie, verificato direttamente l'APK esportato.",
     "Locomozione da motion capture reale ACCAD, con appoggio dei piedi e mantello corretti.",
     "Collisioni fisiche di cavaliere, muri, ostacoli e cancello; camera anticompenetrazione.",
     "Pietra e ciottoli fotografici CC0, architettura e illuminazione riviste.",
