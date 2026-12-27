@@ -1,0 +1,35 @@
+name: Retain the two verified Pixel Clean releases
+on:
+  push:
+    branches: [maintenance/pixel-clean-retention-4]
+permissions:
+  contents: write
+jobs:
+  retain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Confirm the exact manifest and newest two assets before removing only old Pixel Clean releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api 'repos/'"$GITHUB_REPOSITORY"'/contents/updates/pixel-clean.json?ref=main' --jq .content | base64 -d > manifest.json
+          python3 -c 'import json; j=json.load(open("manifest.json")); assert j["version_code"]==4 and j["sha256"]=="0ce8f55c84e76c04a6a2cec4628706bc34dcea84628bd3b01c76c44ae88c6875"'
+          gh release download pixel-clean-v3 --repo "$GITHUB_REPOSITORY" --pattern Pixel-Clean-0.3.0.apk
+          gh release download pixel-clean-v4 --repo "$GITHUB_REPOSITORY" --pattern Pixel-Clean-0.4.0.apk
+          echo 'c9e77cbc7afa5596ccf7d8022c589bde2440301475b90ed24a2f2c0d6e8e4dd8  Pixel-Clean-0.3.0.apk' | sha256sum -c -
+          echo '0ce8f55c84e76c04a6a2cec4628706bc34dcea84628bd3b01c76c44ae88c6875  Pixel-Clean-0.4.0.apk' | sha256sum -c -
+          for tag in pixel-clean-v1 pixel-clean-v2; do
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            fi
+          done
+          for branch in publish/pixel-clean-v1 publish/pixel-clean-v2; do
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" >/dev/null 2>&1; then
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch"
+            fi
+          done
+          gh release view pixel-clean-v3 --repo "$GITHUB_REPOSITORY" --json tagName
+          gh release view pixel-clean-v4 --repo "$GITHUB_REPOSITORY" --json tagName
