@@ -1,11 +1,11 @@
 {
   "schema": "pixel-clean-update-v1",
   "package": "it.ciriello.pixelclean",
-  "version_code": 3,
-  "version_name": "0.3.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-clean-v3/Pixel-Clean-0.3.0.apk",
-  "sha256": "c9e77cbc7afa5596ccf7d8022c589bde2440301475b90ed24a2f2c0d6e8e4dd8",
-  "size_bytes": 53746,
-  "changelog": "Doppioni: seleziona copie consigliate. Identifica l'originale probabile per nome senza suffisso nella stessa cartella, permette scelta manuale del file da conservare. PDF e documenti idonei selezionabili; copie multimediali nel cestino Android. Protezione file dei giochi ed eseguibili. Verifica SHA-256 e copia conservata prima di eliminare. Firma e associazione report preservate.",
+  "version_code": 4,
+  "version_name": "0.4.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-clean-v4/Pixel-Clean-0.4.0.apk",
+  "sha256": "0ce8f55c84e76c04a6a2cec4628706bc34dcea84628bd3b01c76c44ae88c6875",
+  "size_bytes": 66034,
+  "changelog": "Gestione app installate fuori Play Store: riconosciute, origine incerta, protette; selezione totale o manuale, conferma Android per ogni rimozione. Seleziona tutte le copie eliminabili e conserva sempre una copia identica. Report più dettagliati sui duplicati eliminabili/protetti e conteggi app, senza nomi o percorsi. Aggiornamenti senza cache. Firma e associazione personale preservate.",
   "signer_sha256": "57ecf821fac9d0f59d4194aa4901840e512905ce895e2636103c202022a332ed"
 }
