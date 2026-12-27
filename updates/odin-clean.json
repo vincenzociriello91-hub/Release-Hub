@@ -1,11 +1,11 @@
 {
   "schema": "odin-clean-update-v1",
   "package": "it.ciriello.odinclean",
-  "version_code": 2,
-  "version_name": "0.2.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-clean-v2/Odin-Clean-0.2.0.apk",
-  "sha256": "25339d06169066c16ce85bb846dbd554abc7fc1eeac8ecb1a61db66295170441",
-  "size_bytes": 94706,
-  "changelog": "Diagnostica root: percorso privato Android verificato con fallback, ricerca limitata di container, shader e salvataggi in sola lettura, confronto separato con le dimensioni Android. Duplicati SHA-256 per passaggi riprendibili con budget adattivo, protezione di backup e salvataggi. Vecchi installer e temporanei distinti dagli archivi da esaminare. Report privati con copertura, verifica aggiornamenti sul codice realmente installato. Nessuna cancellazione root.",
+  "version_code": 3,
+  "version_name": "0.3.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-clean-v3/Odin-Clean-0.3.0.apk",
+  "sha256": "ecf3194a63ef795cdb21b48dcae880f6a2e6a7f30d6b7a4a79052d15419ff89e",
+  "size_bytes": 102898,
+  "changelog": "Sonde root precise: assenza, accesso negato, tipo non idoneo e misura non verificata distinti; confronto della vista globale Magisk in sola lettura solo sui percorsi dei launcher, stato di sblocco Android e SELinux. Copertura parziale non scambiata per assenza di shader/salvataggi. SHA-256: impronte complete salvate in indice privato, rivalidate alla riapertura, il singolo file interrotto riparte. Nuova verifica integrale prima della rimozione; nessuna cancellazione root. Report automatici aggregati con copertura e ripresa, UI adattiva e firma invariate.",
   "signer_sha256": "e2ae7846095cf91502e33dc9156936fc2fa5ec893720c57dba36bff956261cea"
 }
