@@ -1,0 +1,28 @@
+name: Retain Odin Clean last two releases
+on:
+  push:
+    branches: [maintenance/odin-clean-retain-v3]
+permissions:
+  contents: write
+jobs:
+  retention:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Confirm released update and prune only superseded v1
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/contents/updates/odin-clean.json --jq .content | base64 -d > manifest.json
+          test "$(jq -r .version_code manifest.json)" = "3"
+          test "$(jq -r .sha256 manifest.json)" = "ecf3194a63ef795cdb21b48dcae880f6a2e6a7f30d6b7a4a79052d15419ff89e"
+          gh release view odin-clean-v2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fx Odin-Clean-0.2.0.apk
+          gh release view odin-clean-v3 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fx Odin-Clean-0.3.0.apk
+          if gh release view odin-clean-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete odin-clean-v1 --repo "$GITHUB_REPOSITORY" --yes
+          fi
+          ! gh release view odin-clean-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1
+          gh release view odin-clean-v2 --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release view odin-clean-v3 --repo "$GITHUB_REPOSITORY" >/dev/null
