@@ -1,0 +1,26 @@
+name: Publish Odin Clean 0.3.0
+on:
+  push:
+    branches: [publish/odin-clean-v3]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/c5b291733c47fe8e68cb52d125feca3a3da68bfc --jq .content | base64 -d > Odin-Clean-0.3.0.apk
+          echo 'ecf3194a63ef795cdb21b48dcae880f6a2e6a7f30d6b7a4a79052d15419ff89e  Odin-Clean-0.3.0.apk' | sha256sum -c -
+          test "$(wc -c < Odin-Clean-0.3.0.apk)" -eq 102898
+          if ! gh release view odin-clean-v3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create odin-clean-v3 Odin-Clean-0.3.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Odin Clean 0.3.0 — Game Storage Lab' --prerelease --notes 'Diagnostica root v3: sonde stat con esito esplicito, vista globale Magisk in sola lettura ove applicabile, copertura e stato SELinux. Checkpoint SHA-256 locale persistente con metadati e nuova verifica prima della cancellazione. 183 test JVM, 101 server e due fixture live verificate. Collaudo fisico da svolgere.'
+          fi
+          mkdir verify
+          gh release download odin-clean-v3 --repo "$GITHUB_REPOSITORY" --pattern Odin-Clean-0.3.0.apk --dir verify
+          echo 'ecf3194a63ef795cdb21b48dcae880f6a2e6a7f30d6b7a4a79052d15419ff89e  verify/Odin-Clean-0.3.0.apk' | sha256sum -c -
