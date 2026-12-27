@@ -1,0 +1,11 @@
+{
+  "schema": "odin-clean-update-v1",
+  "package": "it.ciriello.odinclean",
+  "version_code": 1,
+  "version_name": "0.1.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/odin-clean-v1/Odin-Clean-0.1.0.apk",
+  "sha256": "4b6c5dc71fd0751920587a8f5bd31e4466a01d142d50fe4917ef2618840df184",
+  "size_bytes": 86514,
+  "changelog": "Prima versione: dashboard archivio e pulizia prudente da Pixel Clean; diagnostica root dei giochi, cache e container soltanto in lettura; profilo grafico e prestazionale adattivo, report privati, aggiornamenti firmati. Nessuna modifica a Odin Adaptive.",
+  "signer_sha256": "e2ae7846095cf91502e33dc9156936fc2fa5ec893720c57dba36bff956261cea"
+}
