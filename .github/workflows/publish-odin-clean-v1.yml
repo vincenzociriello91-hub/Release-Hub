@@ -1,0 +1,26 @@
+name: Publish Odin Clean 0.1.0
+on:
+  push:
+    branches: [publish/odin-clean-v1]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/86519750fb66c108cce7d41c34f1f69608d59651 --jq .content | base64 -d > Odin-Clean-0.1.0.apk
+          echo '4b6c5dc71fd0751920587a8f5bd31e4466a01d142d50fe4917ef2618840df184  Odin-Clean-0.1.0.apk' | sha256sum -c -
+          test "$(wc -c < Odin-Clean-0.1.0.apk)" -eq 86514
+          if ! gh release view odin-clean-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create odin-clean-v1 Odin-Clean-0.1.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Odin Clean 0.1.0 — Game Storage Lab' --prerelease --notes 'Prima versione per Odin 2 Portal. Pulizia standard prudente, cache e giochi protetti; root solo per misurare dati, cache e container dei giochi, senza cancellazioni root. Profilo display e risorse adattivo, report privati, aggiornamenti firmati. 126 test JVM, 99 server, report sintetico verificato. Collaudo fisico Magisk e UI da svolgere.'
+          fi
+          mkdir verify
+          gh release download odin-clean-v1 --repo "$GITHUB_REPOSITORY" --pattern Odin-Clean-0.1.0.apk --dir verify
+          echo '4b6c5dc71fd0751920587a8f5bd31e4466a01d142d50fe4917ef2618840df184  verify/Odin-Clean-0.1.0.apk' | sha256sum -c -
