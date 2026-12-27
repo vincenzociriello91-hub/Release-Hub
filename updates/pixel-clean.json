@@ -1,11 +1,11 @@
 {
   "schema": "pixel-clean-update-v1",
   "package": "it.ciriello.pixelclean",
-  "version_code": 1,
-  "version_name": "0.1.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-clean-v1/Pixel-Clean-0.1.0.apk",
-  "sha256": "b90fae50a363be6bd67e58f54521839604966dc97ae0d32c8c4cdd410a3532ae",
-  "size_bytes": 37362,
-  "changelog": "Analisi dei file condivisi, spazio occupato/libero, revisione Download, file grandi, duplicati esatti SHA-256, cestino Android, richiesta pulizia cache. Rapporto tecnico locale. Prima prova, collaudo fisico da effettuare.",
+  "version_code": 2,
+  "version_name": "0.2.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-clean-v2/Pixel-Clean-0.2.0.apk",
+  "sha256": "93bb2429efb7eee138e6bef90a4b39682fd1748f9fe0fbec826d376336a7cb04",
+  "size_bytes": 45554,
+  "changelog": "Dashboard ridisegnata; rimozione manuale copie verificate in Download; report privati con firma, coda e ricevuta (associazione personale esclusa da questa APK); aggiornamenti in-app. I report di scansione reali sono arrivati dal Pixel.",
   "signer_sha256": "57ecf821fac9d0f59d4194aa4901840e512905ce895e2636103c202022a332ed"
 }
