@@ -1,0 +1,26 @@
+name: Publish Pixel Clean 0.4.0
+on:
+  push:
+    branches: [publish/pixel-clean-v4]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/cbf1764391e68b8031eb7f1dd2d9f5cd9436f7b9 --jq .content | base64 -d > Pixel-Clean-0.4.0.apk
+          echo '0ce8f55c84e76c04a6a2cec4628706bc34dcea84628bd3b01c76c44ae88c6875  Pixel-Clean-0.4.0.apk' | sha256sum -c -
+          test "$(wc -c < Pixel-Clean-0.4.0.apk)" -eq 66034
+          if ! gh release view pixel-clean-v4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create pixel-clean-v4 Pixel-Clean-0.4.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Pixel Clean 0.4.0 — gestione app esterne' --prerelease --notes 'App fuori Play Store: rilevazione installer, selezione totale o manuale, conferma Android e verifica rimozione; app sistema e servizi attivi protetti. Tutte le copie eliminabili con file da preservare; report aggregati più dettagliati, aggiornatore con controllo cache. 40 test pulizia, 18 origine app, 11 protocollo, 86 server e due fixture reali confermate.'
+          fi
+          mkdir verify
+          gh release download pixel-clean-v4 --repo "$GITHUB_REPOSITORY" --pattern Pixel-Clean-0.4.0.apk --dir verify
+          echo '0ce8f55c84e76c04a6a2cec4628706bc34dcea84628bd3b01c76c44ae88c6875  verify/Pixel-Clean-0.4.0.apk' | sha256sum -c -
