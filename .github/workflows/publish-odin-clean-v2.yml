@@ -15,12 +15,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh api repos/$GITHUB_REPOSITORY/git/blobs/15cc39d01cd5dc40f16d1a902c84926c9458cfa1 --jq .content | base64 -d > Odin-Clean-0.2.0.apk
-          echo '0e7c3cf365c42036926324d2b626cfa7f3f5ab7b25ac354c6c55c47fd11c3788  Odin-Clean-0.2.0.apk' | sha256sum -c -
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/9a096e7703f5e13cb3cfddf897c85f4a6bdb85a4 --jq .content | base64 -d > Odin-Clean-0.2.0.apk
+          echo '25339d06169066c16ce85bb846dbd554abc7fc1eeac8ecb1a61db66295170441  Odin-Clean-0.2.0.apk' | sha256sum -c -
           test "$(wc -c < Odin-Clean-0.2.0.apk)" -eq 94706
           if ! gh release view odin-clean-v2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create odin-clean-v2 Odin-Clean-0.2.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Odin Clean 0.2.0 — Game Storage Lab' --prerelease --notes 'Diagnostica root v2, percorsi effettivi e confronto StorageStats; ricerca limitata container, shader e salvataggi in sola lettura. SHA-256 progressivo con ripresa e carico adattivo. Download vecchi distinti dagli archivi. 156 test JVM, 100 server, fixture di ricezione verificata. Collaudo fisico della nuova versione ancora necessario.'
+          else
+            gh release upload odin-clean-v2 Odin-Clean-0.2.0.apk --repo "$GITHUB_REPOSITORY" --clobber
           fi
           mkdir verify
           gh release download odin-clean-v2 --repo "$GITHUB_REPOSITORY" --pattern Odin-Clean-0.2.0.apk --dir verify
-          echo '0e7c3cf365c42036926324d2b626cfa7f3f5ab7b25ac354c6c55c47fd11c3788  verify/Odin-Clean-0.2.0.apk' | sha256sum -c -
+          echo '25339d06169066c16ce85bb846dbd554abc7fc1eeac8ecb1a61db66295170441  verify/Odin-Clean-0.2.0.apk' | sha256sum -c -
