@@ -1,0 +1,26 @@
+name: Publish Pixel Clean 0.5.0
+on:
+  push:
+    branches: [publish/pixel-clean-v5]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/c3e59d9e5e43c95b2335bd46de215640a9130795 --jq .content | base64 -d > Pixel-Clean-0.5.0.apk
+          echo '27a1bd631b5acbb21ef0d10955a110cdb018236dddef935e745dcd51769239d1  Pixel-Clean-0.5.0.apk' | sha256sum -c -
+          test "$(wc -c < Pixel-Clean-0.5.0.apk)" -eq 78322
+          if ! gh release view pixel-clean-v5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create pixel-clean-v5 Pixel-Clean-0.5.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Pixel Clean 0.5.0 — analisi intelligente' --prerelease --notes 'Dashboard spazio per categorie e file pesanti; dimensioni e uso app facoltativi; confronto visivo foto/video con anteprima e cestino solo confermato; cronologia locale e misura spazio, report aggregati privati. Protezioni e firma mantenute. 94 test JVM, 88 server; fixture privata analisi confermata. Collaudo fisico da effettuare.'
+          fi
+          mkdir verify
+          gh release download pixel-clean-v5 --repo "$GITHUB_REPOSITORY" --pattern Pixel-Clean-0.5.0.apk --dir verify
+          echo '27a1bd631b5acbb21ef0d10955a110cdb018236dddef935e745dcd51769239d1  verify/Pixel-Clean-0.5.0.apk' | sha256sum -c -
