@@ -1,11 +1,11 @@
 {
   "schema": "pixel-clean-update-v1",
   "package": "it.ciriello.pixelclean",
-  "version_code": 4,
-  "version_name": "0.4.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-clean-v4/Pixel-Clean-0.4.0.apk",
-  "sha256": "0ce8f55c84e76c04a6a2cec4628706bc34dcea84628bd3b01c76c44ae88c6875",
-  "size_bytes": 66034,
-  "changelog": "Gestione app installate fuori Play Store: riconosciute, origine incerta, protette; selezione totale o manuale, conferma Android per ogni rimozione. Seleziona tutte le copie eliminabili e conserva sempre una copia identica. Report più dettagliati sui duplicati eliminabili/protetti e conteggi app, senza nomi o percorsi. Aggiornamenti senza cache. Firma e associazione personale preservate.",
+  "version_code": 5,
+  "version_name": "0.5.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/pixel-clean-v5/Pixel-Clean-0.5.0.apk",
+  "sha256": "27a1bd631b5acbb21ef0d10955a110cdb018236dddef935e745dcd51769239d1",
+  "size_bytes": 78322,
+  "changelog": "Analisi intelligente: categorie memoria e 20 file più grandi; app pesanti e ultimo uso con permesso facoltativo; cerca foto e anteprime video simili con revisione manuale; cronologia locale e misura spazio prima e dopo; selezione prudenziale di installatori e temporanei vecchi; motivi di protezione; report aggregati ampliati. Firma e protezioni invariate.",
   "signer_sha256": "57ecf821fac9d0f59d4194aa4901840e512905ce895e2636103c202022a332ed"
 }
