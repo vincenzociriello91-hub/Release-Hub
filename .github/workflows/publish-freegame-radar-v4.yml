@@ -1,0 +1,27 @@
+name: Publish FreeGame Radar 0.4.0 preview
+on:
+  push:
+    branches: [publish/freegame-radar-v4]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/a57282caff0fdd6ab696312edc3800897dbba5e9 --jq .content | base64 -d > FreeGame-Radar-0.4.0.apk
+          echo 'd584490fc5771270aa1b48b1b22388e93fec5393e02ebe2421c4ee73b55c4a74  FreeGame-Radar-0.4.0.apk' | sha256sum -c -
+          test "$(wc -c < FreeGame-Radar-0.4.0.apk)" -eq 53722
+          ! unzip -l FreeGame-Radar-0.4.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view freegame-radar-v4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freegame-radar-v4 FreeGame-Radar-0.4.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'FreeGame Radar+ 0.4.0 — display adattivo' --prerelease --notes 'Profilo automatico del display reale, pannello da modello documentato quando noto, frequenza, risoluzione, densità, HDR, font e spazi adattivi. UI SDR, nessuna modifica alle impostazioni di sistema. Coda, storico e report privati preservati. Collaudo fisico da completare.'
+          fi
+          mkdir verify
+          gh release download freegame-radar-v4 --repo "$GITHUB_REPOSITORY" --pattern FreeGame-Radar-0.4.0.apk --dir verify
+          echo 'd584490fc5771270aa1b48b1b22388e93fec5393e02ebe2421c4ee73b55c4a74  verify/FreeGame-Radar-0.4.0.apk' | sha256sum -c -
