@@ -1,0 +1,27 @@
+name: Publish FreeGame Radar 0.5.0 preview
+on:
+  push:
+    branches: [publish/freegame-radar-v5]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/5064ab1c59994b03320e57377ef4f7e9e419a310 --jq .content | base64 -d > FreeGame-Radar-0.5.0.apk
+          echo '2e5b3e9a1452f971705e9c52ad2810f07512d28f6e7ee0b8740e0a89072a8a00  FreeGame-Radar-0.5.0.apk' | sha256sum -c -
+          test "$(wc -c < FreeGame-Radar-0.5.0.apk)" -eq 66010
+          ! unzip -l FreeGame-Radar-0.5.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view freegame-radar-v5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freegame-radar-v5 FreeGame-Radar-0.5.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'FreeGame Radar+ 0.5.0 — fonti multiple' --prerelease --notes 'Cinque servizi e sei feed pubblici, confronto delle fonti, schede uniche per titolo e offerte separate per negozio, orari ufficiali Epic, filtro Nuovi giochi, stato delle singole fonti e cache prudente. Firma, storico, coda, report privati e display adattivo preservati. Collaudo fisico da completare.'
+          fi
+          mkdir verify
+          gh release download freegame-radar-v5 --repo "$GITHUB_REPOSITORY" --pattern FreeGame-Radar-0.5.0.apk --dir verify
+          echo '2e5b3e9a1452f971705e9c52ad2810f07512d28f6e7ee0b8740e0a89072a8a00  verify/FreeGame-Radar-0.5.0.apk' | sha256sum -c -
