@@ -1,0 +1,22 @@
+name: Publish Wear Install v3
+on:
+  push:
+    branches: ['delivery/wear-install-v3']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify public APK
+        run: |
+          cat staging-wear-install-v3/part-* > Wear-Install-0.3.0.apk
+          echo "7796941dec9f145949a6759acc75f594df56a52a96eac66c00aa4ea3153a2d1  Wear-Install-0.3.0.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.3.0.apk)" = 10898125
+      - name: Publish only generic APK and corresponding source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v3 Wear-Install-0.3.0.apk staging-wear-install-v3/Wear-Install-0.3.0-source.zip --target main --title "Wear Install 0.3.0 - ricerca e diagnostica" --notes "Ricerca Wi-Fi mirata con NSD aggiornato, risoluzione di tutti gli IPv4, stato e diagnostica visibili, timeout 20 secondi e inserimento IP:porta in un campo. Associazione persistente e firma invariata; test fisico da confermare."
+          gh release view wear-install-v3 --json assets
