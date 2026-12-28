@@ -1,0 +1,9 @@
+{
+  "package": "it.ciriello.wearnfc",
+  "version_name": "0.1.0",
+  "version_code": 1,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-nfc-check-v1/NFC-Check-0.1.0.apk",
+  "sha256": "8eb650df643b57527cd264f92c365eb46e6fd4798669c149a3caa0e9abd7676d",
+  "size_bytes": 33238,
+  "changelog": "Diagnostica NFC per Wear OS e Android: lettore dichiarato, HCE, disponibilità adattatore e rilevamento facoltativo di un tag personale per 20 secondi senza acquisizione di dati. Report privati nella copia associata, interfaccia adattiva per schermo rotondo e aggiornamenti verificati. Nessuna timbratura, account o badge. Collaudo fisico da completare."
+}
