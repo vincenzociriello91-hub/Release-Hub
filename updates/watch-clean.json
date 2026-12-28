@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.watchclean",
-  "version_name": "0.1.0",
-  "version_code": 1,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/watch-clean-v1/Watch-Clean-0.1.0.apk",
-  "sha256": "0bb175cb0379ef9818f2f2445b6468f4e7d31d5761cc66bdda0e6b74f3944a4d",
-  "size_bytes": 41434,
-  "changelog": "Prima versione Watch Clean. Misura lo spazio disponibile, cache solo se esposta, pulizia tramite azione Android con conferma, gestione app visibili, interfaccia rotonda quasi a tutta larghezza, report privati e controllo automatico aggiornamenti. Nessun root o cancellazione dati. Da collaudare sul Watch."
+  "version_name": "0.2.0",
+  "version_code": 2,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/watch-clean-v2/Watch-Clean-0.2.0.apk",
+  "sha256": "42e0052a9f4be5d139333bc7de863add757f2a723d6de7d7c05018d46de33740",
+  "size_bytes": 45530,
+  "changelog": "Layout Wear OS con geometria circolare dinamica e margini variabili. Ghiera fisica gestita in tutte le schermate dell'app, indicatore curvo, feedback aptico e menu dedicati. Report con contatori della ghiera e scorrimento. Esito cache non confermato esplicito, firma conservata. Collaudo fisico da completare."
 }
