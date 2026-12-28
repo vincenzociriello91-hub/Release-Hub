@@ -1,0 +1,27 @@
+name: Publish FreeGame Radar 0.3.0 preview
+on:
+  push:
+    branches: [publish/freegame-radar-v3]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/3e402ec4e5a0cbf0023fac6d31469daa2f49b417 --jq .content | base64 -d > FreeGame-Radar-0.3.0.apk
+          echo '606740ed2b1910d9b5a8409d6607e05869ddf6d81c999bccf3388f50f1d1c2e6  FreeGame-Radar-0.3.0.apk' | sha256sum -c -
+          test "$(wc -c < FreeGame-Radar-0.3.0.apk)" -eq 49626
+          ! unzip -l FreeGame-Radar-0.3.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view freegame-radar-v3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freegame-radar-v3 FreeGame-Radar-0.3.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'FreeGame Radar+ 0.3.0 — riscatto guidato' --prerelease --notes 'Selezione multipla, coda persistente, conferma manuale sul sito ufficiale a prezzo zero e passaggio al prossimo gioco. Firma e associazione dei report preservate negli aggiornamenti. Collaudo fisico da completare.'
+          fi
+          mkdir verify
+          gh release download freegame-radar-v3 --repo "$GITHUB_REPOSITORY" --pattern FreeGame-Radar-0.3.0.apk --dir verify
+          echo '606740ed2b1910d9b5a8409d6607e05869ddf6d81c999bccf3388f50f1d1c2e6  verify/FreeGame-Radar-0.3.0.apk' | sha256sum -c -
