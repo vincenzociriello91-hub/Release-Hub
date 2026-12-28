@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.wearnfc",
-  "version_name": "0.2.0",
-  "version_code": 2,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-nfc-check-v2/NFC-Check-0.2.0.apk",
-  "sha256": "0130ff4b2bcd2fbab9626208a2a4069ebdcb7ef85a03fcea6e25e6b22beb3189",
-  "size_bytes": 45526,
-  "changelog": "Wear DeepScan: diagnostica automatica di hardware, software, display, memoria, batteria, termica, connessioni, sensori e NFC. 49 valori tecnici aggregati nel report privato, layout adattivo, nessuna modifica al sistema. Aggiornamento verificato con installatore Android se supportato, altrimenti Wear Install sul telefono. Collaudo fisico da completare."
+  "version_name": "0.3.0",
+  "version_code": 3,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-nfc-check-v3/NFC-Check-0.3.0.apk",
+  "sha256": "df16791cd1fb325057a8ec170632c77c5b867ab96a036698daa5c003f8b7e578",
+  "size_bytes": 57814,
+  "changelog": "Wear DeepScan: dashboard completa, profilo tecnico con 102 misure numeriche e 12 campi piattaforma, storico locale, test funzionali e report, NFC solo nella connettività. Riconoscimento display e carico adattivi, controllo automatico aggiornamenti con changelog. Installazione Android con conferma se supportata. Collaudo fisico da completare."
 }
