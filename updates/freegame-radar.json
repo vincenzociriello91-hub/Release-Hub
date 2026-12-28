@@ -1,0 +1,9 @@
+{
+  "package": "it.ciriello.freegameradar",
+  "version_name": "0.2.0",
+  "version_code": 2,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v2/FreeGame-Radar-0.2.0.apk",
+  "sha256": "f8a95e19ecb31b02612fb4efeadcfd970abb8e649114629572316a843a4cabc6",
+  "size_bytes": 41434,
+  "changelog": "Anteprima tecnica: I miei store con 9 piattaforme, login sui siti ufficiali tramite browser, ritorno al Radar, interfaccia adattiva, aggiornamenti verificati con firma permanente. Nuova app separata dalla prima alpha; non rimuoverla. Report privati nella copia personale dopo attivazione del ricevitore. Collaudo fisico da effettuare."
+}
