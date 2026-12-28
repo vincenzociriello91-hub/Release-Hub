@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.freegameradar",
-  "version_name": "0.5.0",
-  "version_code": 5,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v5/FreeGame-Radar-0.5.0.apk",
-  "sha256": "2e5b3e9a1452f971705e9c52ad2810f07512d28f6e7ee0b8740e0a89072a8a00",
-  "size_bytes": 66010,
-  "changelog": "Ricerca multi-fonte: GamerPower, Epic Italia, FreeSteamGames, FreeGG, itch.io (due feed). Verifica supplementare Steam Italia. Scheda unica per gioco con store e fonti separati; nuovi giochi, scadenze precise, esclusione dei duplicati, stato di ogni feed e cache indipendente. Coda, storico, firma, report privati e display adattivo preservati. La disponibilità finale e il riscatto vanno confermati nel negozio; collaudo fisico da completare."
+  "version_name": "0.6.0",
+  "version_code": 6,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v6/FreeGame-Radar-0.6.0.apk",
+  "sha256": "d365e8cc44d2dee77cea8bccd6a0d11065546545eaf16805eea156018b113c9d",
+  "size_bytes": 74202,
+  "changelog": "Solo giochi con testi in italiano: filtro predefinito verificato sulle schede ufficiali Steam, Epic e GOG. Doppiaggio italiano indicato quando dichiarato. Giochi con menu soltanto, lingua incerta o testi non italiani esclusi; filtro applicato alla ricerca, selezione, coda e avvisi. Fonti multiple, schede uniche, storico, firma, report privati e display adattivo preservati. La qualità completa della traduzione e il riscatto finale restano da verificare nel gioco/negozio."
 }
