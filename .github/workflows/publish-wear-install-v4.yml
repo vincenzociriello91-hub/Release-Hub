@@ -1,0 +1,22 @@
+name: Publish Wear Install v4
+on:
+  push:
+    branches: ['delivery/wear-install-v4']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify public APK
+        run: |
+          cat staging-wear-install-v4/part-* > Wear-Install-0.3.1.apk
+          echo "a1c4fe80d67805627b67c1b30afabce64ed44282b9133f61cd480941aa275f82  Wear-Install-0.3.1.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.3.1.apk)" = 10902221
+      - name: Publish only generic APK and corresponding source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v4 Wear-Install-0.3.1.apk staging-wear-install-v4/Wear-Install-0.3.1-source.zip --target main --title "Wear Install 0.3.1 - verifica e installazione" --notes "Ricerca visibile, verifica Wear OS e GUID, correzione race apertura ADB, installazione sulla stessa connessione TLS verificata, ripristino APK selezionata e insets Android. Firma e associazione originali preservate. Collaudo fisico da confermare."
+          gh release view wear-install-v4 --json assets
