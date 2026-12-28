@@ -1,0 +1,24 @@
+name: Publish Orbit Watch Face and Manager
+on:
+  push:
+    branches: ['delivery/orbit-v2-manager-v1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "adda877fea2fb59a01b411e5dac82c04bfea3958735bed2aa81efd7a84dcc7b9  staging-orbit/Orbit-0.2.0.apk" | sha256sum -c
+          echo "ff939fecf7381d17b2c04fddf67f559589665fcc3d8730162d5f1f23d03d5be6  staging-orbit/Orbit-Manager-0.1.0.apk" | sha256sum -c
+          test "$(stat -c %s staging-orbit/Orbit-0.2.0.apk)" = 262921
+          test "$(stat -c %s staging-orbit/Orbit-Manager-0.1.0.apk)" = 37338
+          ! unzip -l staging-orbit/Orbit-Manager-0.1.0.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create orbit-v2 staging-orbit/Orbit-0.2.0.apk --target main --title "Orbit 0.2.0" --notes "Quadrante WFF: Nunito, corona oraria ottimizzata, zona indicatore sistema, meteo iconico, collegamenti batteria/meteo/calendario e complication notifiche. Collaudo fisico da completare."
+          gh release create orbit-manager-v1 staging-orbit/Orbit-Manager-0.1.0.apk --target main --title "Orbit Manager 0.1.0" --notes "Gestore per aggiornamenti firmati, report aggregati opzionali con associazione privata e collaudo di sette giorni. Versione generica senza credenziali."
+          gh release view orbit-v2 --json assets
+          gh release view orbit-manager-v1 --json assets
