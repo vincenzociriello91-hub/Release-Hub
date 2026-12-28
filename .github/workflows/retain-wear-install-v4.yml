@@ -1,0 +1,21 @@
+name: Wear Install release retention
+on:
+  push:
+    branches: ['maintenance/wear-install-retain-v4']
+permissions:
+  contents: write
+jobs:
+  retain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the two retained public releases, then delete superseded releases only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view wear-install-v2 --repo "$GITHUB_REPOSITORY" --json assets
+          gh release view wear-install-v4 --repo "$GITHUB_REPOSITORY" --json assets
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/updates/wear-install.json" | jq -e '.version_code == 4'
+          gh release delete wear-install-v1 --repo "$GITHUB_REPOSITORY" --yes
+          gh release delete wear-install-v3 --repo "$GITHUB_REPOSITORY" --yes
+          gh release view wear-install-v2 --repo "$GITHUB_REPOSITORY" --json tagName
+          gh release view wear-install-v4 --repo "$GITHUB_REPOSITORY" --json tagName
