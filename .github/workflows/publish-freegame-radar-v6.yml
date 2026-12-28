@@ -1,0 +1,27 @@
+name: Publish FreeGame Radar 0.6.0 preview
+on:
+  push:
+    branches: [publish/freegame-radar-v6]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/81f88a040980129c558dc340a0df7f6fa40d9810 --jq .content | base64 -d > FreeGame-Radar-0.6.0.apk
+          echo 'd365e8cc44d2dee77cea8bccd6a0d11065546545eaf16805eea156018b113c9d  FreeGame-Radar-0.6.0.apk' | sha256sum -c -
+          test "$(wc -c < FreeGame-Radar-0.6.0.apk)" -eq 74202
+          ! unzip -l FreeGame-Radar-0.6.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view freegame-radar-v6 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freegame-radar-v6 FreeGame-Radar-0.6.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'FreeGame Radar+ 0.6.0 — testi in italiano' --prerelease --notes 'Filtro italiano predefinito con verifica delle dichiarazioni ufficiali Steam, Epic e GOG. Testi italiani obbligatori, doppiaggio facoltativo; traduzioni parziali e dati incerti esclusi. Filtro applicato anche alla coda e agli avvisi. Firma, storico, sei feed, aggiornamenti, report privati e display adattivo preservati. Collaudo fisico da completare.'
+          fi
+          mkdir verify
+          gh release download freegame-radar-v6 --repo "$GITHUB_REPOSITORY" --pattern FreeGame-Radar-0.6.0.apk --dir verify
+          echo 'd365e8cc44d2dee77cea8bccd6a0d11065546545eaf16805eea156018b113c9d  verify/FreeGame-Radar-0.6.0.apk' | sha256sum -c -
