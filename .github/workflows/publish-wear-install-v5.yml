@@ -1,0 +1,22 @@
+name: Publish Wear Install v5
+on:
+  push:
+    branches: ['delivery/wear-install-v5']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify public APK
+        run: |
+          cat staging-wear-install-v5/part-* > Wear-Install-0.3.2.apk
+          echo "eff9a992f25f0aafd2a203f1959c52c3c41db4f31896a566f35ed38c58b7b55b  Wear-Install-0.3.2.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.3.2.apk)" = 10914509
+      - name: Publish only generic APK and corresponding source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v5 Wear-Install-0.3.2.apk staging-wear-install-v5/Wear-Install-0.3.2-source.zip --target main --title "Wear Install 0.3.2 - aggiornamento in app" --notes "PackageInstaller ufficiale con conferma Android e verifica integrità, firma, versione e dimensione; apertura impostazioni per autorizzazione fonte, diagnostica esito installazione. Conserva flusso Watch fisicamente riuscito in 0.3.1. Collaudo aggiornamento sul dispositivo da completare."
+          gh release view wear-install-v5 --json assets
