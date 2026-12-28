@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.freegameradar",
-  "version_name": "0.3.0",
-  "version_code": 3,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v3/FreeGame-Radar-0.3.0.apk",
-  "sha256": "606740ed2b1910d9b5a8409d6607e05869ddf6d81c999bccf3388f50f1d1c2e6",
-  "size_bytes": 49626,
-  "changelog": "Selezione multipla dei giochi idonei, coda persistente anche dopo la chiusura, apertura del prodotto ufficiale quando verificabile, ritorno con Riscattato · prossimo, Salta · prossimo o Pausa. Verifica sempre prezzo finale 0 e completa personalmente il riscatto nello store. Firma, storico, associazione dei report privati e aggiornamenti preservati. Interfaccia adattiva; collaudo fisico da completare."
+  "version_name": "0.4.0",
+  "version_code": 4,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v4/FreeGame-Radar-0.4.0.apk",
+  "sha256": "d584490fc5771270aa1b48b1b22388e93fec5393e02ebe2421c4ee73b55c4a74",
+  "size_bytes": 53722,
+  "changelog": "Display adattivo automatico: riconoscimento del pannello da modelli documentati; rilevamento della risoluzione di modalità, densità, finestra, frequenza attiva/supportata, HDR e gamma cromatica. Palette OLED o neutra, font SP accessibili, spazi e controlli adattivi, layout a due colonne sui display capienti, paginazione in base a risorse e risparmio energetico. Profilo display consultabile in app, nessun forzamento HDR/Hz. Mantiene coda di riscatto, storico, firma e report privati. Collaudo fisico da completare."
 }
