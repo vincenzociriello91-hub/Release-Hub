@@ -1,0 +1,22 @@
+name: Publish Wear DeepScan v3
+on:
+  push:
+    branches: ['delivery/wear-nfc-check-v3']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generic APK and compatibility alias
+        run: |
+          echo "df16791cd1fb325057a8ec170632c77c5b867ab96a036698daa5c003f8b7e578  staging-wear-nfc-v3/Wear-DeepScan-0.3.0.apk" | sha256sum -c
+          test "$(stat -c %s staging-wear-nfc-v3/Wear-DeepScan-0.3.0.apk)" = 57814
+          cp staging-wear-nfc-v3/Wear-DeepScan-0.3.0.apk NFC-Check-0.3.0.apk
+      - name: Publish generic APK and alias for old updater
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-nfc-check-v3 staging-wear-nfc-v3/Wear-DeepScan-0.3.0.apk NFC-Check-0.3.0.apk --target main --title "Wear DeepScan 0.3.0" --notes "Centro diagnostico generale: 102 misure numeriche, 12 campi tecnici piattaforma, report e storico, test funzionali, riconoscimento display aggiornato e controllo automatico aggiornamenti. L'alias NFC-Check serve soltanto per l'updater della versione precedente. Collaudo fisico da completare."
+          gh release view wear-nfc-check-v3 --json assets
