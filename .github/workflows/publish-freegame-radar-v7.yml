@@ -1,0 +1,27 @@
+name: Publish FreeGame Radar 0.7.0 preview
+on:
+  push:
+    branches: [publish/freegame-radar-v7]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/73564844d46a8059d7b851fbc8252e7d52de11db --jq .content | base64 -d > FreeGame-Radar-0.7.0.apk
+          echo 'e0c5aba05c78a4e5f70e489b3e98f02200e702a46ff3d0a0f97681f8467d49e7  FreeGame-Radar-0.7.0.apk' | sha256sum -c -
+          test "$(wc -c < FreeGame-Radar-0.7.0.apk)" -eq 78370
+          ! unzip -l FreeGame-Radar-0.7.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view freegame-radar-v7 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freegame-radar-v7 FreeGame-Radar-0.7.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'FreeGame Radar+ 0.7.0 — filtro lingua corretto' --prerelease --notes 'Corretto il falso negativo di Monument Valley 3: riconoscimento di schede Epic in italiano e inglese, verifica STOVE e link di prodotto verso Steam, prova di riserva temporanea per offerte esatte già confermate, stati separati delle lingue. Firma, storico, coda, report privati e display adattivo preservati. Collaudo fisico da completare.'
+          fi
+          mkdir verify
+          gh release download freegame-radar-v7 --repo "$GITHUB_REPOSITORY" --pattern FreeGame-Radar-0.7.0.apk --dir verify
+          echo 'e0c5aba05c78a4e5f70e489b3e98f02200e702a46ff3d0a0f97681f8467d49e7  verify/FreeGame-Radar-0.7.0.apk' | sha256sum -c -
