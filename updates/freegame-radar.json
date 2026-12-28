@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.freegameradar",
-  "version_name": "0.4.0",
-  "version_code": 4,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v4/FreeGame-Radar-0.4.0.apk",
-  "sha256": "d584490fc5771270aa1b48b1b22388e93fec5393e02ebe2421c4ee73b55c4a74",
-  "size_bytes": 53722,
-  "changelog": "Display adattivo automatico: riconoscimento del pannello da modelli documentati; rilevamento della risoluzione di modalità, densità, finestra, frequenza attiva/supportata, HDR e gamma cromatica. Palette OLED o neutra, font SP accessibili, spazi e controlli adattivi, layout a due colonne sui display capienti, paginazione in base a risorse e risparmio energetico. Profilo display consultabile in app, nessun forzamento HDR/Hz. Mantiene coda di riscatto, storico, firma e report privati. Collaudo fisico da completare."
+  "version_name": "0.5.0",
+  "version_code": 5,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v5/FreeGame-Radar-0.5.0.apk",
+  "sha256": "2e5b3e9a1452f971705e9c52ad2810f07512d28f6e7ee0b8740e0a89072a8a00",
+  "size_bytes": 66010,
+  "changelog": "Ricerca multi-fonte: GamerPower, Epic Italia, FreeSteamGames, FreeGG, itch.io (due feed). Verifica supplementare Steam Italia. Scheda unica per gioco con store e fonti separati; nuovi giochi, scadenze precise, esclusione dei duplicati, stato di ogni feed e cache indipendente. Coda, storico, firma, report privati e display adattivo preservati. La disponibilità finale e il riscatto vanno confermati nel negozio; collaudo fisico da completare."
 }
