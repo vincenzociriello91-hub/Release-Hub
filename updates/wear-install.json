@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.wearinstall",
-  "version_name": "0.3.1",
-  "version_code": 4,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v4/Wear-Install-0.3.1.apk",
-  "sha256": "a1c4fe80d67805627b67c1b30afabce64ed44282b9133f61cd480941aa275f82",
-  "size_bytes": 10902221,
-  "changelog": "Ricerca visibile sulla Wi-Fi, risoluzione di tutti gli IPv4 e fallback IP:porta. Corretto il flusso di verifica Wear OS dopo il pairing, la race ADB e l'installazione sulla stessa connessione TLS verificata. Diagnosi separata per trasporto, funzione Watch e identità; associazione e APK selezionata recuperate, spazi per barre di sistema corretti. Aggiornamento compatibile senza riassociazione. Collaudo fisico da confermare."
+  "version_name": "0.3.2",
+  "version_code": 5,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v5/Wear-Install-0.3.2.apk",
+  "sha256": "eff9a992f25f0aafd2a203f1959c52c3c41db4f31896a566f35ed38c58b7b55b",
+  "size_bytes": 10914509,
+  "changelog": "Aggiornamento in app tramite PackageInstaller ufficiale, senza richiamare il selettore APK di Wear Install. Autorizzazione Android guidata e ripresa dopo il permesso, integrità e firma ricontrollate prima della consegna. Report distinti per controllo, autorizzazione, conferma ed effettiva installazione. Il collegamento e l'installazione Watch che hanno funzionato nella 0.3.1 sono invariati; prova fisica del nuovo aggiornamento da completare."
 }
