@@ -1,0 +1,19 @@
+name: Publish Watch Clean v2
+on:
+  push:
+    branches: ['delivery/watch-clean-v2']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "42e0052a9f4be5d139333bc7de863add757f2a723d6de7d7c05018d46de33740  staging-watch-clean-v2/Watch-Clean-0.2.0.apk" | sha256sum -c
+          test "$(stat -c %s staging-watch-clean-v2/Watch-Clean-0.2.0.apk)" = 45530
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create watch-clean-v2 staging-watch-clean-v2/Watch-Clean-0.2.0.apk --target main --title "Watch Clean 0.2.0" --notes "Layout circolare con trasformazione dinamica, corona fisica, menu Wear a schermo intero, contatori di scorrimento nei report, nessuna pulizia non confermata dichiarata riuscita. Collaudo fisico da completare."
+          gh release view watch-clean-v2 --json assets
