@@ -1,0 +1,22 @@
+name: Publish Wear Install v1
+on:
+  push:
+    branches: ['delivery/wear-install-v1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify public APK
+        run: |
+          cat staging-wear-install/part-* > Wear-Install-0.1.0.apk
+          echo "104c69a7d8a45af41f58e05d8ad667ee58f3ff71054bae4bf2769e98007b86a1  Wear-Install-0.1.0.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.1.0.apk)" = 10881741
+      - name: Publish only generic APK and corresponding source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v1 Wear-Install-0.1.0.apk staging-wear-install/Wear-Install-0.1.0-source.zip --target main --title "Wear Install 0.1.0 - anteprima" --notes "Associazione Wi-Fi guidata, verifica Wear OS, installazione APK confermata dall'utente, aggiornamenti con changelog. Prima prova sul dispositivo ancora necessaria. Pacchetto generico senza credenziali o associazione report. Sorgente e licenze inclusi per la ricompilazione, incluse dipendenze LGPL."
+          gh release view wear-install-v1 --json assets
