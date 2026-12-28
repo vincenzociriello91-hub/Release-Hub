@@ -1,0 +1,27 @@
+name: Publish NFC Check 0.1.0 preview
+on:
+  push:
+    branches: [publish/wear-nfc-check-v1]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/d127d8ec23e7c5da4c621fe8657e8cc1d324d41e --jq .content | base64 -d > NFC-Check-0.1.0.apk
+          echo '8eb650df643b57527cd264f92c365eb46e6fd4798669c149a3caa0e9abd7676d  NFC-Check-0.1.0.apk' | sha256sum -c -
+          test "$(wc -c < NFC-Check-0.1.0.apk)" -eq 33238
+          ! unzip -l NFC-Check-0.1.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view wear-nfc-check-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create wear-nfc-check-v1 NFC-Check-0.1.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'NFC Check 0.1.0 — diagnosi NFC' --prerelease --notes 'Diagnostica generica NFC reader e HCE su Android e Wear OS. Rilevamento opzionale di un tag personale senza leggere o salvare dati. Nessuna timbratura, account o badge. Aggiornamenti verificati, schermata adattiva, report tecnici privati solo nella copia associata. Collaudo su dispositivo da completare.'
+          fi
+          mkdir verify
+          gh release download wear-nfc-check-v1 --repo "$GITHUB_REPOSITORY" --pattern NFC-Check-0.1.0.apk --dir verify
+          echo '8eb650df643b57527cd264f92c365eb46e6fd4798669c149a3caa0e9abd7676d  verify/NFC-Check-0.1.0.apk' | sha256sum -c -
