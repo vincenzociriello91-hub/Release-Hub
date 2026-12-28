@@ -1,0 +1,22 @@
+name: Publish Wear Install v2
+on:
+  push:
+    branches: ['delivery/wear-install-v2']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify public APK
+        run: |
+          cat staging-wear-install-v2/part-* > Wear-Install-0.2.0.apk
+          echo "4853887181a7208492adb7bc00821e19982f3e50ed50be6ac462adac4c728f49  Wear-Install-0.2.0.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.2.0.apk)" = 10889933
+      - name: Publish only generic APK and corresponding source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v2 Wear-Install-0.2.0.apk staging-wear-install-v2/Wear-Install-0.2.0-source.zip --target main --title "Wear Install 0.2.0 - collegamento automatico" --notes "Associazione persistente, riconnessione per GUID autenticato, cambio di IP e porta, scelta APK e una conferma finale. Mantiene chiave e dati originali. Non forza il debug wireless. Collaudo fisico da completare. Pacchetto generico senza credenziali report; sorgenti e licenze inclusi."
+          gh release view wear-install-v2 --json assets
