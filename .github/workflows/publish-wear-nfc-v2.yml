@@ -1,0 +1,21 @@
+name: Publish Wear DeepScan v2
+on:
+  push:
+    branches: ['delivery/wear-nfc-check-v2']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generic APK
+        run: |
+          echo "0130ff4b2bcd2fbab9626208a2a4069ebdcb7ef85a03fcea6e25e6b22beb3189  staging-wear-nfc-v2/NFC-Check-0.2.0.apk" | sha256sum -c
+          test "$(stat -c %s staging-wear-nfc-v2/NFC-Check-0.2.0.apk)" = 45526
+      - name: Publish generic APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-nfc-check-v2 staging-wear-nfc-v2/NFC-Check-0.2.0.apk --target main --title "Wear DeepScan 0.2.0" --notes "Evoluzione di NFC Check: diagnostica generale in sola lettura, 49 misure aggregate, nove sezioni, report privati, layout adattivo e aggiornamenti verificati. Collaudo fisico da completare."
+          gh release view wear-nfc-check-v2 --json assets
