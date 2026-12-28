@@ -1,0 +1,26 @@
+name: Publish Subscription Radar 0.1.0 preview
+on:
+  push:
+    branches: [publish/subscription-radar-v1]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/29692b6ca25f8c17fdf3624d37643d9f11e44961 --jq .content | base64 -d > Subscription-Radar-0.1.0.apk
+          echo '7f98c0c4517a8479b87c9b4dc39074689a1efb83b967f9527bbba8915a5bcf8b  Subscription-Radar-0.1.0.apk' | sha256sum -c -
+          test "$(wc -c < Subscription-Radar-0.1.0.apk)" -eq 2236997
+          if ! gh release view subscription-radar-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create subscription-radar-v1 Subscription-Radar-0.1.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Subscription Radar 0.1.0 — anteprima tecnica' --prerelease --notes 'Analisi locale di MBOX ed EML, classificazione di indizi di iscrizioni, ricevute, rinnovi, prove e annullamenti. Accesso Gmail diretto richiede configurazione OAuth Android e consenso Google: non attivo nel collaudo. Nessun dato di posta o associazione privata presente nelle copie generiche. 15 test app, 165 del ricevitore condiviso; collaudo fisico da svolgere.'
+          fi
+          mkdir verify
+          gh release download subscription-radar-v1 --repo "$GITHUB_REPOSITORY" --pattern Subscription-Radar-0.1.0.apk --dir verify
+          echo '7f98c0c4517a8479b87c9b4dc39074689a1efb83b967f9527bbba8915a5bcf8b  verify/Subscription-Radar-0.1.0.apk' | sha256sum -c -
