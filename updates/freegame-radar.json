@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.freegameradar",
-  "version_name": "0.6.0",
-  "version_code": 6,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v6/FreeGame-Radar-0.6.0.apk",
-  "sha256": "d365e8cc44d2dee77cea8bccd6a0d11065546545eaf16805eea156018b113c9d",
-  "size_bytes": 74202,
-  "changelog": "Solo giochi con testi in italiano: filtro predefinito verificato sulle schede ufficiali Steam, Epic e GOG. Doppiaggio italiano indicato quando dichiarato. Giochi con menu soltanto, lingua incerta o testi non italiani esclusi; filtro applicato alla ricerca, selezione, coda e avvisi. Fonti multiple, schede uniche, storico, firma, report privati e display adattivo preservati. La qualità completa della traduzione e il riscatto finale restano da verificare nel gioco/negozio."
+  "version_name": "0.7.0",
+  "version_code": 7,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/freegame-radar-v7/FreeGame-Radar-0.7.0.apk",
+  "sha256": "e0c5aba05c78a4e5f70e489b3e98f02200e702a46ff3d0a0f97681f8467d49e7",
+  "size_bytes": 78370,
+  "changelog": "Corretto il filtro lingua: riconosce le schede Epic in italiano e inglese, STOVE e collegamenti ufficiali del produttore alla scheda Steam. Monument Valley 3 e altri risultati verificati inclusi anche con prova di riserva temporanea se il negozio non risponde. Italiano indicato ma testi non confermati evidenziato separatamente, mai in riscatto multiplo. Cache rinnovata, verifiche estese, fonte lingua visibile. Firma, storico, coda, report privati e display adattivo preservati."
 }
