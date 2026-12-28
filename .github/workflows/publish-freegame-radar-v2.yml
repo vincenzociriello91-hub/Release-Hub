@@ -1,0 +1,27 @@
+name: Publish FreeGame Radar 0.2.0 preview
+on:
+  push:
+    branches: [publish/freegame-radar-v2]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish signed generic preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/git/blobs/a2782935da21ff95e3b8a2ea55e3c6e3ecaa907f --jq .content | base64 -d > FreeGame-Radar-0.2.0.apk
+          echo 'f8a95e19ecb31b02612fb4efeadcfd970abb8e649114629572316a843a4cabc6  FreeGame-Radar-0.2.0.apk' | sha256sum -c -
+          test "$(wc -c < FreeGame-Radar-0.2.0.apk)" -eq 41434
+          ! unzip -l FreeGame-Radar-0.2.0.apk | grep -q 'report-pairing.json'
+          if ! gh release view freegame-radar-v2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create freegame-radar-v2 FreeGame-Radar-0.2.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'FreeGame Radar+ 0.2.0 — anteprima tecnica' --prerelease --notes 'Nuova app separata dalla prima alpha; hub ufficiale di nove store, accessi gestiti dal browser, aggiornamenti con changelog e verifica firma. Nessuna credenziale o associazione privata nel pacchetto generico. Test su dispositivi fisici ancora da svolgere.'
+          fi
+          mkdir verify
+          gh release download freegame-radar-v2 --repo "$GITHUB_REPOSITORY" --pattern FreeGame-Radar-0.2.0.apk --dir verify
+          echo 'f8a95e19ecb31b02612fb4efeadcfd970abb8e649114629572316a843a4cabc6  verify/FreeGame-Radar-0.2.0.apk' | sha256sum -c -
