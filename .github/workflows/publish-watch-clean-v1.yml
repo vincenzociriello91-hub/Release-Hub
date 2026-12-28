@@ -1,0 +1,19 @@
+name: Publish Watch Clean v1
+on:
+  push:
+    branches: ['delivery/watch-clean-v1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "0bb175cb0379ef9818f2f2445b6468f4e7d31d5761cc66bdda0e6b74f3944a4d  staging-watch-clean-v1/Watch-Clean-0.1.0.apk" | sha256sum -c
+          test "$(stat -c %s staging-watch-clean-v1/Watch-Clean-0.1.0.apk)" = 41434
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create watch-clean-v1 staging-watch-clean-v1/Watch-Clean-0.1.0.apk --target main --title "Watch Clean 0.1.0" --notes "Pulizia essenziale Wear OS: misura spazio, cache se accessibile, azione cache ufficiale con conferma, app non di sistema visibili, layout rotondo compatto, report privati, aggiornamenti con changelog. Nessun root o cancellazione dati. Da collaudare sul Watch."
+          gh release view watch-clean-v1 --json assets
