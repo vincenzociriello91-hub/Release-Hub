@@ -1,0 +1,9 @@
+{
+  "package": "it.ciriello.subradar",
+  "version_name": "0.1.0",
+  "version_code": 1,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/subscription-radar-v1/Subscription-Radar-0.1.0.apk",
+  "sha256": "7f98c0c4517a8479b87c9b4dc39074689a1efb83b967f9527bbba8915a5bcf8b",
+  "size_bytes": 2236997,
+  "changelog": "Anteprima tecnica: importazione locale MBOX/EML, ricerca e classificazione di indizi di abbonamenti, prove, rinnovi, disdette e account; interfaccia adattiva. Connessione Gmail diretta subordinata alla configurazione OAuth e al consenso Google. Collaudo fisico da effettuare."
+}
