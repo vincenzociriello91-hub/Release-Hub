@@ -1,0 +1,9 @@
+{
+  "package": "it.ciriello.wearinstall",
+  "version_name": "0.1.0",
+  "version_code": 1,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v1/Wear-Install-0.1.0.apk",
+  "sha256": "104c69a7d8a45af41f58e05d8ad667ee58f3ff71054bae4bf2769e98007b86a1",
+  "size_bytes": 10881741,
+  "changelog": "Procedura guidata per associazione Wi-Fi con codice, ricerca del Watch, verifica Wear OS, scelta di una APK firmata e installazione confermata. TLS obbligatorio, nessun accesso a dati o comandi generici. Interfaccia adattiva, report tecnici privati nella copia personale e aggiornamenti con verifica integrità e firma. Anteprima: test fisico da effettuare."
+}
