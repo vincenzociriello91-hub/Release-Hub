@@ -12,7 +12,7 @@ jobs:
       - name: Restore and verify public APK
         run: |
           cat staging-wear-install-v3/part-* > Wear-Install-0.3.0.apk
-          echo "7796941dec9f145949a6759acc75f594df56a52a96eac66c00aa4ea3153a2d1  Wear-Install-0.3.0.apk" | sha256sum -c
+          echo "7796941dec9f1459549a6759acc75f594df56a52a96eac66c00aa4ea3153a2d1  Wear-Install-0.3.0.apk" | sha256sum -c
           test "$(stat -c %s Wear-Install-0.3.0.apk)" = 10898125
       - name: Publish only generic APK and corresponding source
         env:
