@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.wearinstall",
-  "version_name": "0.2.0",
-  "version_code": 2,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v2/Wear-Install-0.2.0.apk",
-  "sha256": "4853887181a7208492adb7bc00821e19982f3e50ed50be6ac462adac4c728f49",
-  "size_bytes": 10889933,
-  "changelog": "Il Watch è ricordato tramite identità ADB autenticata e chiave persistente; la ricerca automatica recupera indirizzo e porta correnti, senza nuovo codice quando l'associazione è valida. Riconnessione all'apertura e prima dell'installazione; scelta file e una conferma finale. Migrazione dalla 0.1.0 conserva i dati, con una conferma della destinazione se necessaria. Non modifica Debug wireless o autorizzazioni Android. Collaudo fisico da completare."
+  "version_name": "0.3.1",
+  "version_code": 4,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v4/Wear-Install-0.3.1.apk",
+  "sha256": "a1c4fe80d67805627b67c1b30afabce64ed44282b9133f61cd480941aa275f82",
+  "size_bytes": 10902221,
+  "changelog": "Ricerca visibile sulla Wi-Fi, risoluzione di tutti gli IPv4 e fallback IP:porta. Corretto il flusso di verifica Wear OS dopo il pairing, la race ADB e l'installazione sulla stessa connessione TLS verificata. Diagnosi separata per trasporto, funzione Watch e identità; associazione e APK selezionata recuperate, spazi per barre di sistema corretti. Aggiornamento compatibile senza riassociazione. Collaudo fisico da confermare."
 }
