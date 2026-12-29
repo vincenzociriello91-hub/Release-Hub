@@ -1,8 +1,8 @@
 {
   "package": "it.ciriello.orbitmanager",
-  "version_code": 1,
-  "version_name": "0.1.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-manager-v1/Orbit-Manager-0.1.0.apk",
-  "sha256": "ff939fecf7381d17b2c04fddf67f559589665fcc3d8730162d5f1f23d03d5be6",
-  "changelog": "Controlli versione e firma, aggiornamenti verificati del quadrante e del gestore, feedback collaudo, report iniziali ogni sei ore per sette giorni quando possibile; versione generica senza associazione privata. Collaudo fisico da completare."
+  "version_code": 2,
+  "version_name": "0.2.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-manager-v2/Orbit-Manager-0.2.0.apk",
+  "sha256": "9bba77ec8db74be6903abac9ef423308f5eb52a5ecce6a203c769e05af7f210c",
+  "changelog": "Versione di collaudo: stesso APK telefono/Watch, trasferimento APK tramite Wear OS Data Layer, installazione e rimozione con conferma sul Watch, autorizzazioni guidate, pulizia consentita con misura dello spazio prima/dopo, report tecnici distinti. Aprire Orbit Manager su entrambi; collaudo fisico da completare."
 }
