@@ -1,0 +1,19 @@
+name: Publish V-Store 0.1.0
+on:
+  push:
+    branches: ['delivery/v-store-v1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "a82b5e671a845594fb8ab1098f1adadc65fea2aab878d3c4233e1e0ac9adcf0b  staging-vstore/V-Store-0.1.0.apk" | sha256sum -c
+          ! unzip -l staging-vstore/V-Store-0.1.0.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v-store-v1 staging-vstore/V-Store-0.1.0.apk --target main --prerelease --title "V-Store 0.1.0" --notes "Anteprima del catalogo unico: app, giochi, quadranti e strumenti; firma catalogo, verifica APK, installazione con conferma Android e collegamento guidato al Watch. Collaudo fisico da completare."
+          gh release view v-store-v1 --json assets
