@@ -1,0 +1,8 @@
+{
+  "package": "it.ciriello.hdrcheck",
+  "version_code": 1,
+  "version_name": "0.1.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/hdr-check-v1/HDR-Check-0.1.0.apk",
+  "sha256": "4741e25ec74caeed198796bf26488665dfd497ccff5dd214ec4bdb65e813f46f",
+  "changelog": "Prova SDR/HDR con gainmap, rapporto HDR/SDR esposto da Android, feedback visivo e report privati nella versione personale. Nessuna modifica al quadrante. Collaudo fisico da completare."
+}
