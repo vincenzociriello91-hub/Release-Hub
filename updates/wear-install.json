@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.wearinstall",
-  "version_name": "0.3.3",
-  "version_code": 6,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v6/Wear-Install-0.3.3.apk",
-  "sha256": "70bd7db1b9ecc9d84916739473b3c733563f22a18a94b8c3b8a1e622e6283efa",
-  "size_bytes": 10922701,
-  "changelog": "Configurazione Orbit Manager una tantum: scarica e verifica la versione 0.2.0, installa sul Watch associato e, con tua conferma, abilita esclusivamente la richiesta di installazione APK per Orbit. Verifica permesso e segnala esito. Nessuna disinstallazione o altro permesso modificato. Collaudo fisico da completare."
+  "version_name": "0.3.4",
+  "version_code": 7,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v7/Wear-Install-0.3.4.apk",
+  "sha256": "6b59c97704577ed75ab3de8e7b5caa5d9c24d821853521a97cf69e6789ed5167",
+  "size_bytes": 10926797,
+  "changelog": "Configura Orbit Manager anche tramite hotspot del Pixel (Android 16+): inserisci IP:porta Debug wireless del Watch già associato. Verifica rete, Watch, firma APK e autorizzazione esclusivamente per Orbit; mantiene conferme e flusso Wi-Fi tradizionale. Collaudo fisico da completare."
 }
