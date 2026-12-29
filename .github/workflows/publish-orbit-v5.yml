@@ -1,0 +1,18 @@
+name: Publish Orbit 0.4.1
+on:
+  push:
+    branches: ['delivery/orbit-v5']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "26e3a46a76c2b82a0a925d9d3e06bb1331185eb23c3de8c3abb1868dc6b9988e  staging-orbit/Orbit-0.4.1.apk" | sha256sum -c
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create orbit-v5 staging-orbit/Orbit-0.4.1.apk --target main --title "Orbit 0.4.1" --notes "Collegamento aggiornato alla nuova app Pixel Weather (Wear OS 6+). Corona continua, icone meteo e batteria arrotondata della 0.4.0 inclusi. Apertura effettiva da collaudare sul Watch."
+          gh release view orbit-v5 --json assets
