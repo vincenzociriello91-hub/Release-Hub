@@ -1,8 +1,8 @@
 {
   "package": "it.ciriello.orbitwatchface",
-  "version_code": 2,
-  "version_name": "0.2.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-v2/Orbit-0.2.0.apk",
-  "sha256": "adda877fea2fb59a01b411e5dac82c04bfea3958735bed2aa81efd7a84dcc7b9",
-  "changelog": "Font Nunito moderno e morbido; corona oraria a singolo elemento; margine per indicatore sistema; meteo iconico senza testo sovrapposto; tap batteria, meteo, calendario e complication notifiche. Collaudo fisico da completare."
+  "version_code": 3,
+  "version_name": "0.3.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-v3/Orbit-0.3.0.apk",
+  "sha256": "ad4566fa3a42248655ea73c1f152bdb6682834077ecc2b940fd3faed4a0a2372",
+  "changelog": "Secondi visualizzati soltanto sulla corona rotante; orario HH:mm centrato. Indicatori, azioni, AOD e firma invariati. Collaudo fisico da completare."
 }
