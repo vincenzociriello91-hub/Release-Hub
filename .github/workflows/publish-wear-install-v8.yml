@@ -1,0 +1,22 @@
+name: Publish Wear Install 0.3.5
+on:
+  push:
+    branches: ['delivery/wear-install-v8']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd staging-wear-install-v8
+          cat part-* > update.bsdiff
+          curl -fsSL 'https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v7/Wear-Install-0.3.4.apk' -o previous.apk
+          python reconstruct.py update.bsdiff previous.apk Wear-Install-0.3.5.apk
+          ! unzip -l Wear-Install-0.3.5.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v8 staging-wear-install-v8/Wear-Install-0.3.5.apk --target main --prerelease --title "Wear Install 0.3.5" --notes "Correzione del rischio di blocco ANR: accodamento report asincrono separato dalla rete, rilevamento sospeso durante selezione APK. Firma e associazione conservate. Collaudo fisico da completare."
+          gh release view wear-install-v8 --json assets
