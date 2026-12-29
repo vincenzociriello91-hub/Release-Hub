@@ -1,0 +1,19 @@
+name: Publish HDR Check 0.1.0
+on:
+  push:
+    branches: ['delivery/hdr-check-v1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "4741e25ec74caeed198796bf26488665dfd497ccff5dd214ec4bdb65e813f46f  staging-hdr-check/HDR-Check-0.1.0.apk" | sha256sum -c
+          ! unzip -l staging-hdr-check/HDR-Check-0.1.0.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create hdr-check-v1 staging-hdr-check/HDR-Check-0.1.0.apk --target main --prerelease --title "HDR Check 0.1.0" --notes "Prova SDR/HDR con gainmap, dati HDR dichiarati e rapporto effettivo esposto dal sistema. Nessuna modifica al quadrante. Collaudo fisico da completare."
+          gh release view hdr-check-v1 --json assets
