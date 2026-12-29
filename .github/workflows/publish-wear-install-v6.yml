@@ -1,0 +1,23 @@
+name: Publish Wear Install v6
+on:
+  push:
+    branches: ['delivery/wear-install-v6']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fLsS https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v5/Wear-Install-0.3.2.apk -o old.apk
+          cat staging-wear-install-v6/patch-* > update.bsdiff
+          python3 staging-wear-install-v6/reconstruct.py update.bsdiff old.apk Wear-Install-0.3.3.apk
+          echo "70bd7db1b9ecc9d84916739473b3c733563f22a18a94b8c3b8a1e622e6283efa  Wear-Install-0.3.3.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.3.3.apk)" = 10922701
+          ! unzip -l Wear-Install-0.3.3.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v6 Wear-Install-0.3.3.apk staging-wear-install-v6/Wear-Install-0.3.3-source.zip --target main --title "Wear Install 0.3.3 - configurazione Orbit" --notes "Configurazione una tantum del proprio Watch, installa APK Orbit Manager 0.2.0 verificato e autorizza solo Orbit a richiedere installazioni, con consenso esplicito e rilettura permesso. Conserva associazione. Collaudo fisico da completare."
+          gh release view wear-install-v6 --json assets
