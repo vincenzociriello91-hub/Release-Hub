@@ -1,8 +1,8 @@
 {
   "package": "it.ciriello.orbitwatchface",
-  "version_code": 3,
-  "version_name": "0.3.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-v3/Orbit-0.3.0.apk",
-  "sha256": "ad4566fa3a42248655ea73c1f152bdb6682834077ecc2b940fd3faed4a0a2372",
-  "changelog": "Secondi visualizzati soltanto sulla corona rotante; orario HH:mm centrato. Indicatori, azioni, AOD e firma invariati. Collaudo fisico da completare."
+  "version_code": 4,
+  "version_name": "0.4.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-v4/Orbit-0.4.0.apk",
+  "sha256": "542603b4b130ba3baeedc1e5397769e519add33c0d9a5578a87ba6e9a795e98a",
+  "changelog": "Corona continua senza fascia nera permanente; icone meteo riconoscibili e differenziate per tutte le condizioni ufficiali; batteria arrotondata e rientrata rispetto all'arco. Indicatore di sistema gestito da Wear OS. Collaudo fisico da completare."
 }
