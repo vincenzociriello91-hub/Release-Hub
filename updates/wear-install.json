@@ -1,9 +1,9 @@
 {
   "package": "it.ciriello.wearinstall",
-  "version_name": "0.3.2",
-  "version_code": 5,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v5/Wear-Install-0.3.2.apk",
-  "sha256": "eff9a992f25f0aafd2a203f1959c52c3c41db4f31896a566f35ed38c58b7b55b",
-  "size_bytes": 10914509,
-  "changelog": "Aggiornamento in app tramite PackageInstaller ufficiale, senza richiamare il selettore APK di Wear Install. Autorizzazione Android guidata e ripresa dopo il permesso, integrità e firma ricontrollate prima della consegna. Report distinti per controllo, autorizzazione, conferma ed effettiva installazione. Il collegamento e l'installazione Watch che hanno funzionato nella 0.3.1 sono invariati; prova fisica del nuovo aggiornamento da completare."
+  "version_name": "0.3.3",
+  "version_code": 6,
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v6/Wear-Install-0.3.3.apk",
+  "sha256": "70bd7db1b9ecc9d84916739473b3c733563f22a18a94b8c3b8a1e622e6283efa",
+  "size_bytes": 10922701,
+  "changelog": "Configurazione Orbit Manager una tantum: scarica e verifica la versione 0.2.0, installa sul Watch associato e, con tua conferma, abilita esclusivamente la richiesta di installazione APK per Orbit. Verifica permesso e segnala esito. Nessuna disinstallazione o altro permesso modificato. Collaudo fisico da completare."
 }
