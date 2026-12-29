@@ -1,0 +1,23 @@
+name: Publish Wear Install v7
+on:
+  push:
+    branches: ['delivery/wear-install-v7']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fLsS https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v6/Wear-Install-0.3.3.apk -o old.apk
+          cat staging-wear-install-v7/patch-* > update.bsdiff
+          python3 staging-wear-install-v7/reconstruct.py update.bsdiff old.apk Wear-Install-0.3.4.apk
+          echo "6b59c97704577ed75ab3de8e7b5caa5d9c24d821853521a97cf69e6789ed5167  Wear-Install-0.3.4.apk" | sha256sum -c
+          test "$(stat -c %s Wear-Install-0.3.4.apk)" = 10926797
+          ! unzip -l Wear-Install-0.3.4.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create wear-install-v7 Wear-Install-0.3.4.apk staging-wear-install-v7/Wear-Install-0.3.4-source.zip --target main --title "Wear Install 0.3.4 - hotspot Pixel" --notes "Configurazione Orbit via hotspot Android 16+, indirizzo locale verificato e Watch già associato. Conferma esplicita, autorizzazione esclusivamente per Orbit e verifica. Mantiene il percorso Wi-Fi tradizionale. Collaudo fisico da completare."
+          gh release view wear-install-v7 --json assets
