@@ -1,0 +1,19 @@
+name: Publish Orbit Manager 0.2.2
+on:
+  push:
+    branches: ['delivery/orbit-manager-v4']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "15f431d6e700e77b373d4dc46b62a2e0f43fac1c9bce4213ade8484cc0d1a410  staging-orbit/Orbit-Manager-0.2.2.apk" | sha256sum -c
+          ! unzip -l staging-orbit/Orbit-Manager-0.2.2.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create orbit-manager-v4 staging-orbit/Orbit-Manager-0.2.2.apk --target main --title "Orbit Manager 0.2.2" --notes "Area sicura fotocamera e barre Android, versione e permesso esplicito, conferma solo quando necessaria. Ponte e firma invariati. Collaudo fisico da completare."
+          gh release view orbit-manager-v4 --json assets
