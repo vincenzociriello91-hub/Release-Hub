@@ -1,0 +1,22 @@
+name: Publish Orbit Watch Face 0.4.0 and Manager 0.2.1
+on:
+  push:
+    branches: ['delivery/orbit-v4-manager-v3']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "542603b4b130ba3baeedc1e5397769e519add33c0d9a5578a87ba6e9a795e98a  staging-orbit/Orbit-0.4.0.apk" | sha256sum -c
+          echo "d79652dee6ba4f4ec23db939c4365a5c8f9daf43592b0eedab74d95a2c801e45  staging-orbit/Orbit-Manager-0.2.1.apk" | sha256sum -c
+          ! unzip -l staging-orbit/Orbit-Manager-0.2.1.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create orbit-v4 staging-orbit/Orbit-0.4.0.apk --target main --title "Orbit 0.4.0" --notes "Corona continua senza maschera permanente, icone meteo distinte per condizioni ufficiali, batteria arrotondata. Indicatori di sistema gestiti da Wear OS. Collaudo fisico da completare."
+          gh release create orbit-manager-v3 staging-orbit/Orbit-Manager-0.2.1.apk --target main --title "Orbit Manager 0.2.1" --notes "Versione e stato autorizzazione visibili, una sola conferma Android quando necessaria, errori di aggiornamento più chiari; collaudo auto-aggiornamento sul Watch."
+          gh release view orbit-v4 --json assets
+          gh release view orbit-manager-v3 --json assets
