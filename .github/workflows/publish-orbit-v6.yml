@@ -1,0 +1,18 @@
+name: Publish Orbit 0.4.2
+on:
+  push:
+    branches: ['delivery/orbit-v6']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "ee0e9a0e093758f3c5b701723cdeac9ba6ad118fc1430bc3bc3e649598ab7ead  staging-orbit/Orbit-0.4.2.apk" | sha256sum -c
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create orbit-v6 staging-orbit/Orbit-0.4.2.apk --target main --title "Orbit 0.4.2" --notes "Corona affidata alla lancetta nativa WFF Sweep SYNC_TO_DEVICE: movimento sincronizzato alle capacità effettive del dispositivo, spenta in AOD. Include collegamento Pixel Weather, corona continua, icone meteo e batteria arrotondata. Fluidità e apertura meteo da collaudare."
+          gh release view orbit-v6 --json assets
