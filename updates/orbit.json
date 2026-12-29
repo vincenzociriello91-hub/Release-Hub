@@ -1,8 +1,8 @@
 {
   "package": "it.ciriello.orbitwatchface",
-  "version_code": 5,
-  "version_name": "0.4.1",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-v5/Orbit-0.4.1.apk",
-  "sha256": "26e3a46a76c2b82a0a925d9d3e06bb1331185eb23c3de8c3abb1868dc6b9988e",
-  "changelog": "Correzione del collegamento alla nuova app Pixel Weather (Wear OS 6+). Include corona continua, icone meteo differenziate, batteria arrotondata. Apertura effettiva del meteo da collaudare sul Watch."
+  "version_code": 6,
+  "version_name": "0.4.2",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-v6/Orbit-0.4.2.apk",
+  "sha256": "ee0e9a0e093758f3c5b701723cdeac9ba6ad118fc1430bc3bc3e649598ab7ead",
+  "changelog": "Corona con movimento nativo Sweep sincronizzato al dispositivo, senza imporre frequenze e spenta in AOD. Include apertura della nuova app Pixel Weather, corona continua, icone meteo differenziate e batteria arrotondata. Fluidità e apertura meteo da collaudare."
 }
