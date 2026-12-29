@@ -1,8 +1,8 @@
 {
   "package": "it.ciriello.orbitmanager",
-  "version_code": 2,
-  "version_name": "0.2.0",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-manager-v2/Orbit-Manager-0.2.0.apk",
-  "sha256": "9bba77ec8db74be6903abac9ef423308f5eb52a5ecce6a203c769e05af7f210c",
-  "changelog": "Versione di collaudo: stesso APK telefono/Watch, trasferimento APK tramite Wear OS Data Layer, installazione e rimozione con conferma sul Watch, autorizzazioni guidate, pulizia consentita con misura dello spazio prima/dopo, report tecnici distinti. Aprire Orbit Manager su entrambi; collaudo fisico da completare."
+  "version_code": 4,
+  "version_name": "0.2.2",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/orbit-manager-v4/Orbit-Manager-0.2.2.apk",
+  "sha256": "15f431d6e700e77b373d4dc46b62a2e0f43fac1c9bce4213ade8484cc0d1a410",
+  "changelog": "Versione visibile, stato autorizzazione APK, conferma mostrata solo se Android la richiede, messaggi più chiari; sul Pixel rispetto automatico dei margini di fotocamera e barre di sistema. Ponte, firma e report invariati. Collaudo auto-aggiornamento e resa fisica da completare."
 }
