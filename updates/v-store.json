@@ -1,0 +1,10 @@
+{
+  "package": "it.ciriello.vstore",
+  "version_code": 1,
+  "version_name": "0.1.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/v-store-v1/V-Store-0.1.0.apk",
+  "sha256": "a82b5e671a845594fb8ab1098f1adadc65fea2aab878d3c4233e1e0ac9adcf0b",
+  "size_bytes": 70467,
+  "signer_sha256": "15088a2ca879ec5ac137da92fb68c794049ad9a804cdfb8eca5c8663bf135cd8",
+  "changelog": "Prima anteprima: catalogo firmato, compatibilità, ricerca, app installate e aggiornamenti, APK verificati e conferme Android, esportazione guidata verso Watch, report privati. Collaudo fisico da completare."
+}
