@@ -1,0 +1,20 @@
+name: Publish Orbit Manager 0.2.0
+on:
+  push:
+    branches: ['delivery/orbit-manager-v2']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "9bba77ec8db74be6903abac9ef423308f5eb52a5ecce6a203c769e05af7f210c  staging-orbit/Orbit-Manager-0.2.0.apk" | sha256sum -c
+          test "$(stat -c %s staging-orbit/Orbit-Manager-0.2.0.apk)" = 597763
+          ! unzip -l staging-orbit/Orbit-Manager-0.2.0.apk | grep -q report-pairing
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create orbit-manager-v2 staging-orbit/Orbit-Manager-0.2.0.apk --target main --title "Orbit Manager 0.2.0 - collaudo ponte" --prerelease --notes "Stesso APK per telefono e Watch: trasferimento APK Data Layer, installazione e rimozione con conferma, autorizzazioni guidate, misure spazio prima/dopo e report distinti. Collaudo fisico da completare."
+          gh release view orbit-manager-v2 --json assets
