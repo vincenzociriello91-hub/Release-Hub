@@ -1,9 +1,8 @@
 {
   "package": "it.ciriello.wearinstall",
-  "version_name": "0.3.4",
-  "version_code": 7,
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v7/Wear-Install-0.3.4.apk",
-  "sha256": "6b59c97704577ed75ab3de8e7b5caa5d9c24d821853521a97cf69e6789ed5167",
-  "size_bytes": 10926797,
-  "changelog": "Configura Orbit Manager anche tramite hotspot del Pixel (Android 16+): inserisci IP:porta Debug wireless del Watch già associato. Verifica rete, Watch, firma APK e autorizzazione esclusivamente per Orbit; mantiene conferme e flusso Wi-Fi tradizionale. Collaudo fisico da completare."
+  "version_code": 8,
+  "version_name": "0.3.5",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wear-install-v8/Wear-Install-0.3.5.apk",
+  "sha256": "442591d5c5d8111fdaad775ff84cf53546e62a412081eba999332206a25b1d55",
+  "changelog": "Corretto rischio di blocco ANR durante il selettore APK e la ricerca: scrittura dei report in coda asincrona, separata dall’invio di rete; sospensione della ricerca durante il selettore. Firma, associazione, permessi e installazione conservati. Collaudo fisico da completare."
 }
