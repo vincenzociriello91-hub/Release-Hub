@@ -1,11 +1,11 @@
 {
   "package": "com.vincenzo.copilota",
   "device": "phone",
-  "version_code": 15,
-  "version_name": "0.6.1",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/dronecopilot-v15/DroneCopilot-0.6.1.apk",
-  "size_bytes": 2377513,
-  "sha256": "41e1ed00ea7b675bdb11af273bc6509af4bb3582585a863d3b82b8ac44e9a1fb",
+  "version_code": 16,
+  "version_name": "0.6.2",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/dronecopilot-v16/DroneCopilot-0.6.2.apk",
+  "size_bytes": 2377641,
+  "sha256": "b87494a53ab3bf8780315933c00125986ea4bdb291fc8bdf247d9001fbd72bbf",
   "signer_sha256": "cbcd05f641bb59a988010a8ce0292320c55a07af3d03e5a3e8e4017e03848b3c",
-  "changelog": "Mappa D-Flight in scheda sicura del browser con ritorno all'app, correzione della pagina bianca riscontrata nel WebView; visualizzazione incorporata opzionale, feedback visivo nei report, mappa locale distinta. 36 test superati; collaudo Pixel ancora necessario."
+  "changelog": "Segnala letture parziali dei file D-Flight e origine non verificata: reimportare non rende freschi i dati. Nessun via libera o quota locale certa da un file non verificato. 38 test superati; mappa ufficiale e NOTAM sempre necessari, collaudo Pixel atteso."
 }
