@@ -1,0 +1,11 @@
+{
+  "package": "com.vincenzo.copilota",
+  "device": "phone",
+  "version_code": 12,
+  "version_name": "0.5.3",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/dronecopilot-v12/DroneCopilot-0.5.3.apk",
+  "size_bytes": 23689535,
+  "sha256": "a34065484de130b44590fb85063f96615bc53cccdbf1d9389e6bf6dd633201af",
+  "signer_sha256": "cbcd05f641bb59a988010a8ce0292320c55a07af3d03e5a3e8e4017e03848b3c",
+  "changelog": "Collaudo Pixel: meteo e posizione con controllo di affidabilità dei dati, interfaccia adattiva con margini di sicurezza, aggiornamenti verificati e report tecnici privati autorizzati. Nuova firma permanente; il collaudo fisico resta da completare."
+}
