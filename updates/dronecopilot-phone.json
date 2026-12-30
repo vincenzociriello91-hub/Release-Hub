@@ -1,11 +1,11 @@
 {
   "package": "com.vincenzo.copilota",
   "device": "phone",
-  "version_code": 13,
-  "version_name": "0.5.4",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/dronecopilot-v13/DroneCopilot-0.5.4.apk",
-  "size_bytes": 2341434,
-  "sha256": "584014733a2ace16a5f074d2f098e76139f7acc51a353fab0fdf8047b9ec122b",
+  "version_code": 14,
+  "version_name": "0.6.0",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/dronecopilot-v14/DroneCopilot-0.6.0.apk",
+  "size_bytes": 2374678,
+  "sha256": "43858ee184e5fdefed20f8d56798e1e52daf1b67625917b63aab1205eea216d6",
   "signer_sha256": "cbcd05f641bb59a988010a8ce0292320c55a07af3d03e5a3e8e4017e03848b3c",
-  "changelog": "Rimossi Accessibilità, microfono, automazioni DJI Fly e comandi Watch. Meteo, controlli pre-volo, GPS e radio, registro, report e aggiornamenti invariati. Avvio e pre-volo verificati su Pixel."
+  "changelog": "Mappa ufficiale D-Flight incorporata in collaudo; validità delle zone e pianificazione giorno/ora, GPS, meteo, radio e registro più affidabili, avvisi per dati mancanti. API automatiche ancora in attesa. 36 test JVM e 6 verifiche sintetiche superati. Nessun controllo DJI Fly o Watch."
 }
