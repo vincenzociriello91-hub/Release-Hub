@@ -1,14 +1,14 @@
 {
   "package": "com.vincenzociriello.radiciombra.report",
-  "version_name": "0.7.0",
-  "version_code": 8,
-  "size_bytes": 34678221,
-  "sha256": "cc9dd1545bc7851066ae5bf68024a47e8b3b166b844c3f8ea377aa26b2b2443b",
+  "version_name": "0.8.0",
+  "version_code": 9,
+  "size_bytes": 39067226,
+  "sha256": "4c7a5771b68d78b7ae1c81058c89029360c187c09ab1d10cb1ea8397222e5e2f",
   "signer_sha256": "a14fe359850d7c7015e0278acf8701c5d4ea905d4177520082343061f4da7ab1",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.7.0/Radici-d-Ombra-0.7.0-aggiornamento.apk",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.8.0/Radici-d-Ombra-0.8.0-aggiornamento.apk",
   "changelog": [
-    "Quattro biomi, nuova vegetazione, rovine e rifugio ridisegnato.",
-    "Nuovo Custode Ironcap, 256 frame in otto direzioni.",
-    "196 test superati; salvataggi compatibili. Collaudo Pixel da eseguire."
+    "Tre livelli collegati, 20 sottozone, Cripta e Forgia.",
+    "Bot campagna intera 35 tappe, mappa e itinerario variabili.",
+    "62 partite verificate, salvataggi migrati. LAN solo Selva; collaudo Pixel da eseguire."
   ]
 }
