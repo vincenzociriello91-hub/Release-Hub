@@ -1,0 +1,14 @@
+{
+  "package": "com.vincenzociriello.radiciombra.report",
+  "version_name": "0.6.0",
+  "version_code": 7,
+  "size_bytes": 32231507,
+  "sha256": "5741a0e79b6d339fd1d1d073422ff02b901ee276a4f5a416fe6463d6c07c04be",
+  "signer_sha256": "a14fe359850d7c7015e0278acf8701c5d4ea905d4177520082343061f4da7ab1",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.6.0/Radici-d-Ombra-0.6.0-aggiornamento.apk",
+  "changelog": [
+    "Luci e ombre della foresta, riflessi dell’acqua, focolari.",
+    "Interfaccia più leggibile.",
+    "Collaudo: 181 test, salvataggi compatibili; prestazioni Pixel da verificare."
+  ]
+}
