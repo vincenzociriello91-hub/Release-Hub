@@ -1,14 +1,14 @@
 {
   "package": "com.vincenzociriello.radiciombra.report",
-  "version_name": "0.6.0",
-  "version_code": 7,
-  "size_bytes": 32231507,
-  "sha256": "5741a0e79b6d339fd1d1d073422ff02b901ee276a4f5a416fe6463d6c07c04be",
+  "version_name": "0.7.0",
+  "version_code": 8,
+  "size_bytes": 34678221,
+  "sha256": "cc9dd1545bc7851066ae5bf68024a47e8b3b166b844c3f8ea377aa26b2b2443b",
   "signer_sha256": "a14fe359850d7c7015e0278acf8701c5d4ea905d4177520082343061f4da7ab1",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.6.0/Radici-d-Ombra-0.6.0-aggiornamento.apk",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.7.0/Radici-d-Ombra-0.7.0-aggiornamento.apk",
   "changelog": [
-    "Luci e ombre della foresta, riflessi dell’acqua, focolari.",
-    "Interfaccia più leggibile.",
-    "Collaudo: 181 test, salvataggi compatibili; prestazioni Pixel da verificare."
+    "Quattro biomi, nuova vegetazione, rovine e rifugio ridisegnato.",
+    "Nuovo Custode Ironcap, 256 frame in otto direzioni.",
+    "196 test superati; salvataggi compatibili. Collaudo Pixel da eseguire."
   ]
 }
