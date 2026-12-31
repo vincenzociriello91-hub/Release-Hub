@@ -1,14 +1,14 @@
 {
   "package": "com.vincenzociriello.radiciombra.report",
-  "version_name": "0.9.0",
-  "version_code": 10,
-  "size_bytes": 58350200,
-  "sha256": "69977ef6f6b99fda97f0aeabd647a6062d2051f9a606b057e0c892b85254abbc",
+  "version_name": "0.10.0",
+  "version_code": 11,
+  "size_bytes": 61697354,
+  "sha256": "5c455d7fe98a8f2fc34f689da804968cb1553c7a6fea35a85c9e0990c9127b09",
   "signer_sha256": "a14fe359850d7c7015e0278acf8701c5d4ea905d4177520082343061f4da7ab1",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.9.0/Radici-d-Ombra-0.9.0-aggiornamento.apk",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/radici-ombra-v0.10.0/Radici-d-Ombra-0.10.0-aggiornamento.apk",
   "changelog": [
-    "Grafica HD autentica: 2.193 fotogrammi, protagonista, NPC e nemici; profilo economico.",
-    "Mondo più dettagliato: 20 elementi ambientali, 12 effetti, tre famiglie di nemici; Cripta e Forgia rielaborate.",
-    "6.099 controlli, campagna 35/35 e salvataggio intatto. Collaudo fisico Pixel e fluidità iniziale da verificare."
+    "Selva: 15 nuovi elementi ambientali, quattro terreni di bioma e luce diurna più naturale.",
+    "Proporzioni, percorsi e salvataggi conservati; Cripta e Forgia mantengono le migliorie.",
+    "6.137 controlli, bot 35/35 e prestazioni desktop verificate. Collaudo Pixel da effettuare."
   ]
 }
