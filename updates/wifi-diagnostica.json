@@ -1,11 +1,11 @@
 {
   "schema": "wifi-diagnostica-update-v1",
   "package": "it.ciriello.wifidiagnostica",
-  "version_code": 2,
-  "version_name": "0.1.1",
-  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wifi-diagnostica-v2/WiFi-Diagnostica-0.1.1.apk",
-  "sha256": "e95d2e1b2cfadb4321e92d4d5aa6a6fcd223d98b07c86272404916d74d7abe31",
-  "size_bytes": 33263,
-  "changelog": "Report automatico privato con identità personale e ricevuta verificata; profilo display adattivo, modalità chiara/scura e correzioni dell'impaginazione; verifica versione, firma e integrità del download; collaudo Android emulato, in attesa di prova sul dispositivo reale.",
+  "version_code": 3,
+  "version_name": "0.1.2",
+  "apk_url": "https://github.com/vincenzociriello91-hub/Release-Hub/releases/download/wifi-diagnostica-v3/WiFi-Diagnostica-0.1.2.apk",
+  "sha256": "a850c5daebeb136f64c12cf122740e2c81daad3a617c8398bc1be4f617d0b982",
+  "size_bytes": 37359,
+  "changelog": "Reinvio automatico persistente dei report anche in background e al ritorno del Wi-Fi; coda salvata prima di dichiarare la prova terminata; esiti d'invio distinti, correzione di stabilità e risultato. Opzione dati mobili solo per piccoli report, disattivata predefinitamente. Collaudo offline e reinvio reale della fixture su Android emulato riusciti; resta il collaudo fisico.",
   "signer_sha256": "a154ef3334d80e5c44b6765a88d849be7f3a94a9c0c0b0afbff1d434e10ecf00"
 }
